@@ -1,0 +1,51 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag (for example v0.5.1)
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      REDLINE_NO_HARDWARE: "1"
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Verify tag matches package version
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          if ($env:RELEASE_TAG -ne "v$version") { throw 'Tag and package version must match' }
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:desktop
+      - run: npm run build
+      - run: npm run verify:package
+      - run: npm run release:package
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          $zip = "dist/Redline-Monitor-$version-Windows-x64.zip"
+          gh release view $env:RELEASE_TAG *> $null
+          if ($LASTEXITCODE -eq 0) { Write-Host 'Release already exists; keeping existing assets'; exit 0 }
+          gh release create $env:RELEASE_TAG $zip "$zip.sha256" --verify-tag --title "Redline Monitor $version" --notes-file CHANGELOG.md
+          if ($LASTEXITCODE -ne 0) { throw 'Release publish failed' }

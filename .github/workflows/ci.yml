@@ -1,0 +1,32 @@
+name: Simulation CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+    env:
+      REDLINE_NO_HARDWARE: "1"
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:desktop
+      - run: npm run build
+      - run: npm run verify:package
+      - run: npm run release:package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: |
+            dist/Redline-Monitor-*-Windows-x64.zip
+            dist/Redline-Monitor-*-Windows-x64.zip.sha256

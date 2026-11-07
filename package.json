@@ -1,0 +1,65 @@
+{
+  "name": "redline-monitor",
+  "version": "0.5.1",
+  "private": true,
+  "license": "MIT",
+  "author": "remio666",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/remio666/redline-monitor.git"
+  },
+  "homepage": "https://github.com/remio666/redline-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/remio666/redline-monitor/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Local Windows monitor control console",
+  "main": "src/desktop.cjs",
+  "scripts": {
+    "start": "electron .",
+    "serve": "node src/server.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "test:desktop": "node scripts/ui-v05-desktop.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "release:package": "node scripts/package-release.mjs",
+    "simulate": "node src/server.mjs --simulate",
+    "simulate:desktop": "electron . --simulate",
+    "build:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-direct.ps1",
+    "prebuild": "npm run build:native",
+    "build": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "@playwright/cli": "^0.1.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "prettier": "^3.0.0"
+  },
+  "build": {
+    "appId": "local.redline.monitor",
+    "productName": "Redline Monitor",
+    "directories": {
+      "output": "dist"
+    },
+    "asarUnpack": [
+      "src/native/*.exe"
+    ],
+    "files": [
+      "src/**",
+      "!src/gmenu.mjs",
+      "!src/native/MonitorBridge.*",
+      "public/**",
+      "research/api-catalog.json",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "public/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Redline-Monitor-${version}.exe"
+    }
+  }
+}

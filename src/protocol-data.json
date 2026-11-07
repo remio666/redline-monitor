@@ -1,0 +1,1127 @@
+{
+  "enums": {
+    "E2A0_ExternVCPOpCode_E": [
+      {
+        "name": "EXT_OP_E2A0_Null",
+        "value": 0
+      },
+      {
+        "name": "EXT_OP_E2A0_06_SharpShooter_Size",
+        "value": 14852102
+      },
+      {
+        "name": "EXT_OP_E2A0_12_USB_C",
+        "value": 14852114
+      },
+      {
+        "name": "EXT_OP_E2A0_13_USB_StandbyMode",
+        "value": 14852115
+      },
+      {
+        "name": "EXT_OP_E2A0_18_LocalDimming",
+        "value": 14852120
+      },
+      {
+        "name": "EXT_OP_E2A0_20_ColorGamut",
+        "value": 14852128
+      },
+      {
+        "name": "EXT_OP_E2A0_21_DaisyChain",
+        "value": 14852129
+      },
+      {
+        "name": "EXT_OP_E2A0_34_PixelOrbiting",
+        "value": 14852148
+      },
+      {
+        "name": "EXT_OP_E2A0_35_ScreenSaver",
+        "value": 14852149
+      },
+      {
+        "name": "EXT_OP_E2A0_36_PixelRefresh",
+        "value": 14852150
+      },
+      {
+        "name": "EXT_OP_E2A0_40_AdaptiveSync",
+        "value": 14852160
+      },
+      {
+        "name": "EXT_OP_E2A0_43_AutoWarning",
+        "value": 14852163
+      },
+      {
+        "name": "EXT_OP_E2A0_45_ShadowBoost",
+        "value": 14852165
+      },
+      {
+        "name": "EXT_OP_E2A0_46_LEA",
+        "value": 14852166
+      },
+      {
+        "name": "EXT_OP_E2A0_4C_MultiLogoProtection",
+        "value": 14852172
+      },
+      {
+        "name": "EXT_OP_E2A0_4D_BoundaryDimmer",
+        "value": 14852173
+      },
+      {
+        "name": "EXT_OP_E2A0_4E_TaskbarDimmer",
+        "value": 14852174
+      },
+      {
+        "name": "EXT_OP_E2A0_4F_ThermalProtection",
+        "value": 14852175
+      },
+      {
+        "name": "EXT_OP_E2A0_61_AutoPixelRefresh",
+        "value": 14852193
+      },
+      {
+        "name": "EXT_OP_E2A0_67_RaceAssist",
+        "value": 14852199
+      },
+      {
+        "name": "EXT_OP_E2A0_68_SpotLight",
+        "value": 14852200
+      },
+      {
+        "name": "EXT_OP_E2A0_69_NightSight",
+        "value": 14852201
+      },
+      {
+        "name": "EXT_OP_E2A0_6A_ClearSight",
+        "value": 14852202
+      },
+      {
+        "name": "EXT_OP_E2A0_6B_LifeGlow",
+        "value": 14852203
+      },
+      {
+        "name": "EXT_OP_E2A0_6C_AutoVision",
+        "value": 14852204
+      }
+    ],
+    "E2A0_06_SharpShooterSize_E": [
+      {
+        "name": "SniperScope_Num_1_0",
+        "value": 0
+      },
+      {
+        "name": "SniperScope_Num_1_5",
+        "value": 1
+      },
+      {
+        "name": "SniperScope_Num_2_0",
+        "value": 2
+      },
+      {
+        "name": "Off",
+        "value": 3
+      }
+    ],
+    "E2A0_12_USB_C_E": [
+      {
+        "name": "USB_2_0",
+        "value": 0
+      },
+      {
+        "name": "USB_3_2",
+        "value": 1
+      }
+    ],
+    "E2A0_18_LocalDimming_E": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "On",
+        "value": 1
+      },
+      {
+        "name": "Weak",
+        "value": 2
+      },
+      {
+        "name": "Medium",
+        "value": 3
+      },
+      {
+        "name": "Strong",
+        "value": 4
+      }
+    ],
+    "E2A0_20_ColorGamut_E": [
+      {
+        "name": "Panel_Native",
+        "value": 0
+      },
+      {
+        "name": "NTSC",
+        "value": 1
+      },
+      {
+        "name": "sRGB",
+        "value": 2
+      },
+      {
+        "name": "Adobe_RGB",
+        "value": 3
+      },
+      {
+        "name": "DCI_P3",
+        "value": 4
+      },
+      {
+        "name": "Rec_2020",
+        "value": 5
+      },
+      {
+        "name": "Rec_709",
+        "value": 6
+      },
+      {
+        "name": "Dmode",
+        "value": 7
+      },
+      {
+        "name": "REC_2020_HDR",
+        "value": 8
+      },
+      {
+        "name": "DCI_P3_HDR",
+        "value": 9
+      },
+      {
+        "name": "Off",
+        "value": 10
+      },
+      {
+        "name": "On",
+        "value": 11
+      },
+      {
+        "name": "Adobe_RGB_D50",
+        "value": 12
+      },
+      {
+        "name": "DCI_P3_D50",
+        "value": 13
+      },
+      {
+        "name": "Display_P3",
+        "value": 14
+      },
+      {
+        "name": "CMR_sRGB",
+        "value": 128
+      },
+      {
+        "name": "CMR_Display_P3",
+        "value": 129
+      },
+      {
+        "name": "CMR_Display_DCI_P3",
+        "value": 130
+      },
+      {
+        "name": "CMR_Display_DCI_P3_D50",
+        "value": 131
+      },
+      {
+        "name": "CMR_Adobe_RGB",
+        "value": 132
+      },
+      {
+        "name": "CMR_Adobe_RGB_D50",
+        "value": 133
+      },
+      {
+        "name": "CMR_Rec_2020",
+        "value": 134
+      },
+      {
+        "name": "CMR_Rec_709",
+        "value": 135
+      },
+      {
+        "name": "CMR_Rec_2020_HDR",
+        "value": 136
+      },
+      {
+        "name": "CMR_DCI_P3_HDR",
+        "value": 137
+      },
+      {
+        "name": "CMR_Custom_Mode",
+        "value": 138
+      }
+    ],
+    "E2A0_21_DaisyChain_E": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "Clone",
+        "value": 1
+      },
+      {
+        "name": "Extend",
+        "value": 2
+      }
+    ],
+    "E2A0_34_PixelOrbiting_E": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "Weak",
+        "value": 1
+      },
+      {
+        "name": "Medium",
+        "value": 2
+      },
+      {
+        "name": "Strong",
+        "value": 3
+      },
+      {
+        "name": "Strongest",
+        "value": 4
+      }
+    ],
+    "E2A0_35_ScreenSaver_E": [
+      {
+        "name": "OFF",
+        "value": 0
+      },
+      {
+        "name": "ON",
+        "value": 1
+      },
+      {
+        "name": "Slow",
+        "value": 2
+      },
+      {
+        "name": "Fast",
+        "value": 3
+      }
+    ],
+    "E2A0_45_ShadowBoost_E": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "Level1",
+        "value": 1
+      },
+      {
+        "name": "Level2",
+        "value": 2
+      },
+      {
+        "name": "Level3",
+        "value": 3
+      },
+      {
+        "name": "Dynamic",
+        "value": 4
+      }
+    ],
+    "E2A0_OLEDStatus_E": [
+      {
+        "name": "OFF",
+        "value": 0
+      },
+      {
+        "name": "Num_1",
+        "value": 1
+      },
+      {
+        "name": "Num_2",
+        "value": 2
+      },
+      {
+        "name": "Num_3",
+        "value": 3
+      },
+      {
+        "name": "Num_4",
+        "value": 4
+      }
+    ],
+    "E2A0_68_SpotLight_E": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "Low",
+        "value": 1
+      },
+      {
+        "name": "Medium",
+        "value": 2
+      },
+      {
+        "name": "Strong",
+        "value": 3
+      }
+    ],
+    "E2A0_69_NightLight_E": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "Low",
+        "value": 1
+      },
+      {
+        "name": "Medium",
+        "value": 2
+      },
+      {
+        "name": "Strong",
+        "value": 3
+      }
+    ],
+    "ECOMode_E": [
+      {
+        "name": "ECOMode_STANDARD",
+        "value": 0
+      },
+      {
+        "name": "ECOMode_TEXT",
+        "value": 1
+      },
+      {
+        "name": "ECOMode_INTERNET",
+        "value": 2
+      },
+      {
+        "name": "ECOMode_GAME",
+        "value": 3
+      },
+      {
+        "name": "ECOMode_MOVIE",
+        "value": 4
+      },
+      {
+        "name": "ECOMode_SPORT",
+        "value": 5
+      },
+      {
+        "name": "ECOMode_Reading",
+        "value": 6
+      },
+      {
+        "name": "ECOMode_Uniformity",
+        "value": 7
+      }
+    ],
+    "Gamma_E": [
+      {
+        "name": "Gamma1",
+        "value": 0
+      },
+      {
+        "name": "Gamma2",
+        "value": 1
+      },
+      {
+        "name": "Gamma3",
+        "value": 2
+      },
+      {
+        "name": "Gamma4",
+        "value": 3
+      },
+      {
+        "name": "Gamma5",
+        "value": 4
+      },
+      {
+        "name": "sRGB",
+        "value": 5
+      }
+    ],
+    "DCR_E": [
+      {
+        "name": "DCR_Off",
+        "value": 0
+      },
+      {
+        "name": "DCR_On",
+        "value": 1
+      }
+    ],
+    "DCBModel_E": [
+      {
+        "name": "DCBOff",
+        "value": 0
+      },
+      {
+        "name": "FullEnhance",
+        "value": 33
+      },
+      {
+        "name": "NatureSkin",
+        "value": 34
+      },
+      {
+        "name": "SkyBlue",
+        "value": 35
+      },
+      {
+        "name": "GreenField",
+        "value": 36
+      },
+      {
+        "name": "AutoDetect",
+        "value": 37
+      },
+      {
+        "name": "Demo",
+        "value": 38
+      }
+    ],
+    "OverDrive_E": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "Weak",
+        "value": 1
+      },
+      {
+        "name": "Medium",
+        "value": 2
+      },
+      {
+        "name": "Strong",
+        "value": 3
+      },
+      {
+        "name": "Boost",
+        "value": 4
+      }
+    ],
+    "StandardHDR_1": [
+      {
+        "name": "Disablle",
+        "value": 0
+      },
+      {
+        "name": "Auto",
+        "value": 1
+      }
+    ],
+    "StandardHDR_3": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "HDRPicture",
+        "value": 1
+      },
+      {
+        "name": "HDRMovie",
+        "value": 2
+      },
+      {
+        "name": "HDRGame",
+        "value": 3
+      }
+    ],
+    "StandardHDR_4": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "HDRDisplay",
+        "value": 1
+      },
+      {
+        "name": "HDRPicture",
+        "value": 2
+      },
+      {
+        "name": "HDRMovie",
+        "value": 3
+      },
+      {
+        "name": "HDRGame",
+        "value": 4
+      },
+      {
+        "name": "HDRColor",
+        "value": 5
+      },
+      {
+        "name": "HDRPeak",
+        "value": 6
+      }
+    ],
+    "LEDColor_E": [
+      {
+        "name": "LEDColor_Red",
+        "value": 0
+      },
+      {
+        "name": "LEDColor_Green",
+        "value": 1
+      },
+      {
+        "name": "LEDColor_Blue",
+        "value": 2
+      }
+    ],
+    "LowBlueMode_E": [
+      {
+        "name": "LowBlueMode_Off",
+        "value": 0
+      },
+      {
+        "name": "LowBlueMode_Multimedia",
+        "value": 1
+      },
+      {
+        "name": "LowBlueMode_Internet",
+        "value": 2
+      },
+      {
+        "name": "LowBlueMode_Office",
+        "value": 3
+      },
+      {
+        "name": "LowBlueMode_Reading",
+        "value": 4
+      }
+    ],
+    "LEDIntensity_E": [
+      {
+        "name": "LEDIntensity_Off",
+        "value": 0
+      },
+      {
+        "name": "LEDIntensity_Low",
+        "value": 1
+      },
+      {
+        "name": "LEDIntensity_Medium",
+        "value": 2
+      },
+      {
+        "name": "LEDIntensity_Strong",
+        "value": 3
+      }
+    ],
+    "LightFX_E": [
+      {
+        "name": "LightFX_Off",
+        "value": 0
+      },
+      {
+        "name": "LightFX_Low",
+        "value": 1
+      },
+      {
+        "name": "LightFX_Medium",
+        "value": 2
+      },
+      {
+        "name": "LightFX_Strong",
+        "value": 3
+      }
+    ],
+    "LightFXMode_C": [
+      {
+        "name": "LightFXMode_Static",
+        "value": 0
+      },
+      {
+        "name": "LightFXMode_SimpleShift",
+        "value": 1
+      },
+      {
+        "name": "LightFXMode_GradientShift",
+        "value": 2
+      },
+      {
+        "name": "LightFXMode_SimpleFilling",
+        "value": 3
+      },
+      {
+        "name": "LightFXMode_1WayFilling",
+        "value": 4
+      },
+      {
+        "name": "LightFXMode_2WayFilling",
+        "value": 5
+      },
+      {
+        "name": "LightFXMode_Breathing",
+        "value": 6
+      },
+      {
+        "name": "LightFXMode_MotionPoint",
+        "value": 7
+      },
+      {
+        "name": "LightFXMode_Zoom",
+        "value": 8
+      },
+      {
+        "name": "LightFXMode_Discolor",
+        "value": 9
+      },
+      {
+        "name": "LightFXMode_WaterWave",
+        "value": 10
+      },
+      {
+        "name": "LightFXMode_Flashing",
+        "value": 11
+      },
+      {
+        "name": "LightFXMode_Demo",
+        "value": 12
+      }
+    ],
+    "LightFXMode_D": [
+      {
+        "name": "LightFXMode_Audio",
+        "value": 0
+      },
+      {
+        "name": "LightFXMode_Static",
+        "value": 1
+      },
+      {
+        "name": "LightFXMode_SimpleShift",
+        "value": 2
+      },
+      {
+        "name": "LightFXMode_GradientShift",
+        "value": 3
+      },
+      {
+        "name": "LightFXMode_SimpleFilling",
+        "value": 4
+      },
+      {
+        "name": "LightFXMode_1WayFilling",
+        "value": 5
+      },
+      {
+        "name": "LightFXMode_2WayFilling",
+        "value": 6
+      },
+      {
+        "name": "LightFXMode_Breathing",
+        "value": 7
+      },
+      {
+        "name": "LightFXMode_MotionPoint",
+        "value": 8
+      },
+      {
+        "name": "LightFXMode_Zoom",
+        "value": 9
+      },
+      {
+        "name": "LightFXMode_Discolor",
+        "value": 10
+      },
+      {
+        "name": "LightFXMode_WaterWave",
+        "value": 11
+      },
+      {
+        "name": "LightFXMode_Flashing",
+        "value": 12
+      },
+      {
+        "name": "LightFXMode_Demo",
+        "value": 13
+      }
+    ],
+    "LightFXMode_E": [
+      {
+        "name": "LightFXMode_Audio1",
+        "value": 0
+      },
+      {
+        "name": "LightFXMode_Audio2",
+        "value": 1
+      },
+      {
+        "name": "LightFXMode_Static",
+        "value": 2
+      },
+      {
+        "name": "LightFXMode_DarkPointSweep",
+        "value": 3
+      },
+      {
+        "name": "LightFXMode_GradientShift",
+        "value": 4
+      },
+      {
+        "name": "LightFXMode_Spread_Fill",
+        "value": 5
+      },
+      {
+        "name": "LightFXMode_DripFill",
+        "value": 6
+      },
+      {
+        "name": "LightFXMode_SpreadingDripFill",
+        "value": 7
+      },
+      {
+        "name": "LightFXMode_Breathing",
+        "value": 8
+      },
+      {
+        "name": "LightFXMode_LightPointSweep",
+        "value": 9
+      },
+      {
+        "name": "LightFXMode_Zoom",
+        "value": 10
+      },
+      {
+        "name": "LightFXMode_Rainbow",
+        "value": 11
+      },
+      {
+        "name": "LightFXMode_Wave",
+        "value": 12
+      },
+      {
+        "name": "LightFXMode_Flashing",
+        "value": 13
+      },
+      {
+        "name": "LightFXMode_Demo",
+        "value": 14
+      }
+    ],
+    "LightFXMode_F": [
+      {
+        "name": "LightFXMode_LOL",
+        "value": 0
+      },
+      {
+        "name": "LightFXMode_Audio1",
+        "value": 1
+      },
+      {
+        "name": "LightFXMode_Audio2",
+        "value": 2
+      },
+      {
+        "name": "LightFXMode_Static",
+        "value": 3
+      },
+      {
+        "name": "LightFXMode_DarkPointSweep",
+        "value": 4
+      },
+      {
+        "name": "LightFXMode_GradientShift",
+        "value": 5
+      },
+      {
+        "name": "LightFXMode_Spread_Fill",
+        "value": 6
+      },
+      {
+        "name": "LightFXMode_DripFill",
+        "value": 7
+      },
+      {
+        "name": "LightFXMode_SpreadingDripFill",
+        "value": 8
+      },
+      {
+        "name": "LightFXMode_Breathing",
+        "value": 9
+      },
+      {
+        "name": "LightFXMode_LightPointSweep",
+        "value": 10
+      },
+      {
+        "name": "LightFXMode_Zoom",
+        "value": 11
+      },
+      {
+        "name": "LightFXMode_Rainbow",
+        "value": 12
+      },
+      {
+        "name": "LightFXMode_Wave",
+        "value": 13
+      },
+      {
+        "name": "LightFXMode_Flashing",
+        "value": 14
+      },
+      {
+        "name": "LightFXMode_Demo",
+        "value": 15
+      }
+    ],
+    "LightFXMode_10": [
+      {
+        "name": "LightFXMode_CS",
+        "value": 0
+      },
+      {
+        "name": "LightFXMode_Audio1",
+        "value": 1
+      },
+      {
+        "name": "LightFXMode_Audio2",
+        "value": 2
+      },
+      {
+        "name": "LightFXMode_Static",
+        "value": 3
+      },
+      {
+        "name": "LightFXMode_DarkPointSweep",
+        "value": 4
+      },
+      {
+        "name": "LightFXMode_GradientShift",
+        "value": 5
+      },
+      {
+        "name": "LightFXMode_Spread_Fill",
+        "value": 6
+      },
+      {
+        "name": "LightFXMode_DripFill",
+        "value": 7
+      },
+      {
+        "name": "LightFXMode_SpreadingDripFill",
+        "value": 8
+      },
+      {
+        "name": "LightFXMode_Breathing",
+        "value": 9
+      },
+      {
+        "name": "LightFXMode_LightPointSweep",
+        "value": 10
+      },
+      {
+        "name": "LightFXMode_Zoom",
+        "value": 11
+      },
+      {
+        "name": "LightFXMode_Rainbow",
+        "value": 12
+      },
+      {
+        "name": "LightFXMode_Wave",
+        "value": 13
+      },
+      {
+        "name": "LightFXMode_Flashing",
+        "value": 14
+      },
+      {
+        "name": "LightFXMode_Demo",
+        "value": 15
+      }
+    ],
+    "Pattern_E": [
+      {
+        "name": "Pattern_Red",
+        "value": 0
+      },
+      {
+        "name": "Pattern_Green",
+        "value": 1
+      },
+      {
+        "name": "Pattern_Blue",
+        "value": 2
+      },
+      {
+        "name": "Pattern_RainBow",
+        "value": 3
+      },
+      {
+        "name": "Pattern_UserDefine",
+        "value": 4
+      }
+    ],
+    "PatternUserDefine_E": [
+      {
+        "name": "ForegroundR",
+        "value": 99
+      },
+      {
+        "name": "ForegroundG",
+        "value": 100
+      },
+      {
+        "name": "ForegroundB",
+        "value": 101
+      },
+      {
+        "name": "BackgroundR",
+        "value": 102
+      },
+      {
+        "name": "BackgroundG",
+        "value": 103
+      },
+      {
+        "name": "BackgroundB",
+        "value": 104
+      }
+    ],
+    "DialPoint_E": [
+      {
+        "name": "DialPoint_Off",
+        "value": 0
+      },
+      {
+        "name": "DialPoint_On",
+        "value": 1
+      }
+    ],
+    "FrameCounter_E": [
+      {
+        "name": "FrameCounter_Off",
+        "value": 0
+      },
+      {
+        "name": "FrameCounter_RightUp",
+        "value": 1
+      },
+      {
+        "name": "FrameCounter_RightDown",
+        "value": 2
+      },
+      {
+        "name": "FrameCounter_LeftDown",
+        "value": 3
+      },
+      {
+        "name": "FrameCounter_LeftUp",
+        "value": 4
+      }
+    ],
+    "CleanVision_E": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "Weak",
+        "value": 1
+      },
+      {
+        "name": "Medium",
+        "value": 2
+      },
+      {
+        "name": "Strong",
+        "value": 3
+      }
+    ],
+    "SwitchFlag_E": [
+      {
+        "name": "Off",
+        "value": 0
+      },
+      {
+        "name": "On",
+        "value": 1
+      }
+    ],
+    "StandardPowerMode_E": [
+      {
+        "name": "On",
+        "value": 1
+      },
+      {
+        "name": "Standby",
+        "value": 2
+      },
+      {
+        "name": "Suspend",
+        "value": 3
+      },
+      {
+        "name": "SleepWithNoLED",
+        "value": 4
+      },
+      {
+        "name": "SleepManualPowerOn",
+        "value": 5
+      }
+    ]
+  },
+  "standardLabels": {
+    "14": {
+      "1": "sRGB",
+      "5": "Warm",
+      "6": "Normal",
+      "8": "Cool",
+      "11": "UserRGB"
+    },
+    "60": {
+      "15": "DP1",
+      "16": "DP2",
+      "17": "HDMI1",
+      "18": "HDMI2"
+    },
+    "86": {
+      "1": "Ratio_1_1__0",
+      "2": "Ratio_FullScaleMax__1",
+      "5": "Ratio_FullScaleRatio__2",
+      "11": "Ratio_17_4_3__3",
+      "12": "Ratio_19_4_3__4",
+      "13": "Ratio_19_5_4__5",
+      "14": "Ratio_19W_16_10__6",
+      "15": "Ratio_215W_16_9__7",
+      "16": "Ratio_22W_16_10__8",
+      "17": "Ratio_23W_16_9__9",
+      "18": "Ratio_236_16_9__10",
+      "19": "Ratio_24W_16_9__11"
+    },
+    "d6": {
+      "1": "On",
+      "4": "SleepWithNoLED",
+      "5": "SleepManualPowerOn"
+    },
+    "dc": {
+      "0": "Off",
+      "11": "FPS",
+      "12": "RTS",
+      "13": "Racing",
+      "14": "Gamer1",
+      "15": "Gamer2",
+      "16": "Gamer3"
+    }
+  }
+}

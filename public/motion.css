@@ -1,0 +1,354 @@
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+body,
+.sidebar,
+.topbar,
+.card,
+.hero,
+.device-card,
+.page-tabs,
+.page-emblem,
+.simulation-banner {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+button,
+a,
+input,
+select {
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+.button:active,
+.quick-link:active,
+.option-button:active,
+.icon-button:active {
+  scale: 0.975;
+}
+.button,
+.quick-link,
+.option-button,
+.icon-button {
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    scale 0.18s var(--ease-out);
+}
+.nav-highlight,
+.tab-highlight,
+.selection-indicator {
+  will-change: transform;
+}
+.switch {
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+.switch i {
+  will-change: transform;
+}
+.sidebar {
+  transition: transform 0.32s var(--ease-out);
+}
+main {
+  transition:
+    margin-left 0.32s var(--ease-out),
+    width 0.32s var(--ease-out);
+}
+#page-content {
+  min-height: 300px;
+}
+.control {
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.control.spotlight {
+  background: var(--soft);
+  box-shadow: 0 0 0 9px var(--soft);
+  border-radius: 5px;
+}
+.quick-link:hover {
+  box-shadow: 0 3px 12px #0001;
+  border-color: color-mix(in srgb, var(--red) 28%, var(--border));
+}
+dialog[open] {
+  animation: dialog-in 0.27s var(--ease-out);
+}
+dialog::backdrop {
+  animation: backdrop-in 0.22s ease;
+}
+#toast {
+  opacity: 0;
+  transform: translate(-50%, 9px) scale(0.98);
+  transition:
+    opacity 0.18s ease,
+    transform 0.3s var(--ease-out);
+}
+#toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+#mode-confirm {
+  animation: confirm-in 0.3s var(--ease-out);
+}
+.badge.busy:before {
+  animation: working 0.85s ease-in-out infinite alternate;
+}
+.palette-preview {
+  transition: background 0.25s ease;
+}
+.bar-lit,
+.bar-active {
+  transition: height 0.6s var(--ease-out);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes confirm-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes working {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .button:active,
+  .quick-link:active,
+  .option-button:active,
+  .icon-button:active {
+    scale: 1;
+  }
+}
+/* Picture snapshots and per-control communication feedback. */
+.control-feedback {
+  color: var(--red) !important;
+  animation: feedback-in 0.2s ease-out;
+}
+.setting-detail {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+.snapshot-intro {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.snapshot-mark {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--red);
+  border-radius: 16px;
+  font-size: 32px;
+}
+.snapshot-intro form {
+  grid-column: 2;
+  display: flex;
+  gap: 10px;
+}
+.snapshot-intro input {
+  flex: 1;
+  min-width: 0;
+}
+.snapshot-scope {
+  margin: 12px 4px 26px;
+}
+.snapshot-grid {
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+}
+.snapshot-card {
+  overflow: hidden;
+}
+.snapshot-card h2 {
+  margin: 16px 0 6px;
+}
+.snapshot-card > small {
+  color: var(--faint);
+}
+.snapshot-card .inline-actions {
+  margin-top: 18px;
+}
+.snapshot-miniature {
+  height: 92px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 75% 20%, #d75a8130, transparent 75%),
+    var(--field);
+  border-radius: 10px;
+}
+.snapshot-miniature i {
+  width: 100px;
+  height: 62px;
+  border: 3px solid #52404f;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #d67790, #623252 55%, #241e36);
+  box-shadow: 0 7px 22px #0002;
+}
+.history-list {
+  padding: 0 20px !important;
+}
+.history-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.history-row:last-child {
+  border-bottom: 0;
+}
+.history-dot {
+  background: var(--panel2);
+  color: var(--red);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.history-copy {
+  flex: 1;
+  min-width: 0;
+}
+.history-copy > b {
+  display: block;
+  font-weight: 550;
+}
+.history-copy > small {
+  display: block;
+  color: var(--muted);
+  margin: 6px 0;
+}
+.history-copy details {
+  margin-top: 10px;
+}
+.history-copy summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+}
+.history-changes {
+  margin-top: 12px;
+  border-radius: 9px;
+  background: var(--field);
+  padding: 7px 12px;
+}
+.history-changes > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.history-changes > div:last-child {
+  border: 0;
+}
+.history-changes b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.preview-changes {
+  max-height: 45vh;
+  overflow: auto;
+}
+.is-undone .history-dot {
+  color: var(--green);
+}
+.is-undone .history-copy > b {
+  color: var(--muted);
+}
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 600px) {
+  .snapshot-intro {
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
+  }
+  .snapshot-mark {
+    width: 40px;
+    height: 40px;
+  }
+  .snapshot-intro form {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+  }
+  .snapshot-intro form input {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .history-row {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .history-copy {
+    flex-basis: calc(100% - 40px);
+  }
+  .history-row > .button,
+  .history-row > .tag {
+    margin-left: 40px;
+  }
+}

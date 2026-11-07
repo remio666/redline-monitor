@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Redline 快捷面板</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/motion.css" />
+    <link rel="stylesheet" href="/quick.css" />
+  </head>
+  <body class="quick-body">
+    <header class="quick-header">
+      <span class="quick-logo">R</span>
+      <div><b>控制中心</b><small>Redline Monitor</small></div>
+      <button class="icon-button" data-window="close" aria-label="收起快捷面板">
+        ×
+      </button>
+    </header>
+    <main id="quick-content"><div class="loading">正在连接…</div></main>
+    <p id="quick-message" role="status" hidden></p>
+    <footer class="quick-footer">
+      <button class="button secondary" data-window="main">
+        打开完整控制中心 <span>↗</span></button
+      ><button class="text-button" data-window="quit">完全退出</button>
+    </footer>
+    <dialog id="quick-confirm">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-description"></p>
+      <div id="confirm-changes" class="history-changes preview-changes"></div>
+      <form method="dialog">
+        <button class="button secondary" value="cancel">取消</button
+        ><button class="button primary" value="apply">确认应用</button>
+      </form>
+    </dialog>
+    <script type="module" src="/quick.js"></script>
+  </body>
+</html>

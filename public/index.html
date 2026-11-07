@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Redline Monitor</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/motion.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="控制中心侧栏">
+        <div class="sidebar-titlebar">
+          <div class="window-controls" id="window-controls" hidden>
+            <button data-window="close" aria-label="关闭窗口" title="关闭窗口">
+              <span>×</span></button
+            ><button
+              data-window="minimize"
+              aria-label="最小化窗口"
+              title="最小化窗口"
+            >
+              <span>−</span></button
+            ><button
+              data-window="maximize"
+              aria-label="最大化或还原窗口"
+              title="最大化或还原窗口"
+            >
+              <span>↗</span>
+            </button>
+          </div>
+          <span class="app-wordmark">Redline</span>
+        </div>
+        <div class="device-card">
+          <div class="device-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="13" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </div>
+          <div class="device-picker">
+            <label for="device-select">当前显示器</label
+            ><select id="device-select" aria-label="选择显示器">
+              <option>正在识别…</option>
+            </select>
+          </div>
+          <span id="sidebar-mode">正在连接</span>
+        </div>
+        <button id="search-open" class="sidebar-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 5 5" /></svg
+          ><span>搜索设置</span><kbd>Ctrl K</kbd>
+        </button>
+        <nav id="navigation" aria-label="主导航"></nav>
+        <div class="side-bottom">
+          <div class="appearance-control" role="group" aria-label="界面外观">
+            <button
+              data-appearance="light"
+              aria-label="浅色外观"
+              title="浅色外观"
+            >
+              ☀</button
+            ><button
+              data-appearance="dark"
+              aria-label="深色外观"
+              title="深色外观"
+              class="selected"
+            >
+              ☾</button
+            ><button
+              data-appearance="system"
+              aria-label="跟随系统外观"
+              title="跟随系统外观"
+            >
+              ◐
+            </button>
+          </div>
+          <div class="driver-status">
+            <span class="status-dot" id="driver-dot"></span
+            ><span id="driver-text">正在连接…</span>
+          </div>
+          <small>Redline Monitor <b>0.5.1</b></small>
+        </div>
+      </aside>
+      <button id="sidebar-scrim" aria-label="收起导航" hidden></button>
+      <main>
+        <header class="topbar">
+          <div class="toolbar-leading">
+            <button
+              class="icon-button"
+              id="sidebar-toggle"
+              aria-label="切换侧栏"
+              aria-expanded="true"
+              title="切换侧栏"
+            >
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <path d="M9 4v16" />
+              </svg></button
+            ><b id="breadcrumb">概览</b>
+          </div>
+          <div class="top-actions">
+            <button
+              class="button secondary"
+              id="quick-open"
+              data-window="quick"
+              hidden
+            >
+              快捷面板</button
+            ><span id="connection" class="badge">连接中</span
+            ><button
+              class="icon-button"
+              id="refresh"
+              aria-label="刷新显示器"
+              title="刷新显示器"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"
+                />
+              </svg>
+            </button>
+          </div>
+        </header>
+        <div class="content">
+          <div class="page-heading">
+            <div>
+              <div id="page-eyebrow" hidden></div>
+              <h1 id="page-title">显示器概览</h1>
+              <p id="page-description">常用调节，触手可及。</p>
+            </div>
+            <div class="page-emblem" id="page-emblem" aria-hidden="true"></div>
+          </div>
+          <div id="error-banner" class="notice error" hidden></div>
+          <div id="simulation-banner" class="simulation-banner" hidden>
+            <span class="simulation-dot"></span>
+            <div><b>模拟模式</b><span>所有操作仅作用于虚拟显示器</span></div>
+            <span class="tag">安全预览</span>
+          </div>
+          <div id="page-tabs" class="page-tabs" hidden></div>
+          <section id="page-content">
+            <div class="loading">
+              <div class="spinner"></div>
+              正在读取显示器…
+            </div>
+          </section>
+          <footer>
+            <span id="footer-device">REDLINE MONITOR</span
+            ><span>本地控制 · 数据留在此电脑</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <input
+      type="file"
+      id="profile-import-file"
+      accept="application/json,.json"
+      hidden
+    />
+    <dialog id="dialog">
+      <form method="dialog">
+        <button class="dialog-close" value="cancel" aria-label="关闭">×</button>
+        <div id="dialog-content"></div>
+        <div class="dialog-actions">
+          <button value="cancel" class="button secondary">取消</button
+          ><button value="confirm" class="button primary" id="dialog-confirm">
+            确认
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="search-dialog" aria-label="搜索全部设置">
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 5 5" /></svg
+        ><input
+          id="global-search"
+          type="search"
+          placeholder="搜索亮度、HDR、游戏模式…"
+          aria-label="搜索全部设置"
+          autocomplete="off"
+          role="combobox"
+          aria-controls="search-results"
+          aria-expanded="true"
+          aria-autocomplete="list"
+        /><button
+          class="search-dismiss"
+          id="search-close"
+          aria-label="关闭搜索"
+        >
+          Esc
+        </button>
+      </div>
+      <div id="search-results" role="listbox" aria-label="搜索结果"></div>
+      <div class="search-footer">
+        <span>↑ ↓ 选择</span><span>↵ 前往设置</span><span>Esc 关闭</span>
+      </div>
+    </dialog>
+    <div id="mode-confirm" hidden>
+      <div><b>保留新的显示模式？</b><span id="mode-countdown"></span></div>
+      <button class="button secondary" id="revert-mode">回退</button
+      ><button class="button primary" id="keep-mode">保留设置</button>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

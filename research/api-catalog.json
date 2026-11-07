@@ -1,0 +1,2399 @@
+{
+  "assemblySHA256": "5df8d8707a43a91d516941d3ec5fdf34330034aaeada19e31b7d4e7dadb1c448",
+  "reaVersion": "6.5.0",
+  "events": [
+    "GetGameList",
+    "GetEventList",
+    "GameChange",
+    "GameStatus",
+    "GetDefaultLight",
+    "LightDataRefush",
+    "GetBrightness",
+    "SetBrightness",
+    "EqumentCancel",
+    "GameDispaly",
+    "receive",
+    "MonitorChange",
+    "Support",
+    "MonitorName",
+    "Monitor",
+    "GameMode",
+    "GameModeData",
+    "GameSync",
+    "LowBlueModel",
+    "ECOMode",
+    "GetECOModeData",
+    "GetDisPlay",
+    "GetLightFX",
+    "GetHDR",
+    "GetVGA",
+    "GetHotKey",
+    "GMenuDetection",
+    "Refresh",
+    "CancelAll",
+    "GetGlobal",
+    "DeviceChange",
+    "GetModelList",
+    "Profile",
+    "GetProfileDicList",
+    "GetProlist",
+    "ProfileSuffix",
+    "Model",
+    "key",
+    "Macro",
+    "MacroContent",
+    "MacroSuff",
+    "GetSmartKeyTime",
+    "HotKey",
+    "Sensitive",
+    "Light",
+    "Calibration",
+    "SoftProfile",
+    "Soft",
+    "GetMacAddress",
+    "SystemLanguage",
+    "GToolDetection",
+    "dpi",
+    "DiscoverList",
+    "DiscoverPackage",
+    "GetDisCoverPath",
+    "DiscoverUnpack",
+    "DiscoverFile",
+    "GetButtonColor",
+    "SetKeyColors",
+    "revice",
+    "LightCancel",
+    "GetDPIColor",
+    "GetRenderData",
+    "GetCaptureData",
+    "SetRenderVolumeLock",
+    "PlayTestAudio",
+    "GetHIDD_ATTRIBUTES",
+    "CheckDeviceAccessible",
+    "Installation",
+    "GetFirmware",
+    "GetFirmwareList",
+    "GetGenesysDriverVersion",
+    "GetDtsData",
+    "UpdateFirmware",
+    "GetAudioPeaks",
+    "SetSideTone",
+    "AudioModeChanged",
+    "GamingVolumeScalarChanged",
+    "GetDeviceInfo",
+    "Notification",
+    "UpdateDisplayFW",
+    "CheckAndInstallGenesysDriver",
+    "FirmwareUpdateProgressData",
+    "GetOLEDPanelCareInfo",
+    "GetE2A0Profile",
+    "SetE2A0_ExternOSD",
+    "SetE2A0_ExternOSD_Uncached",
+    "GetFancyZonesVersion",
+    "EnableFancyZones",
+    "GetFancyZonesData",
+    "StartFancyZonesEditor",
+    "SetFancyZonesSetting",
+    "CheckUpstreamCable",
+    "GetMonitorCount",
+    "GetGameMode",
+    "FWUpdateFailedNextTime",
+    "EffectEnable",
+    "GetOTADeviceList",
+    "Effect_CheckDynamicLightingEnabled",
+    "Effect_OpenDynamicLightingSetting"
+  ],
+  "entries": [
+    {
+      "name": "GetDisCoverPath",
+      "token": "0x060000c1",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetDiscoverList",
+      "token": "0x060000c2",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "DiscoverPackage",
+      "token": "0x060000c3",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "DiscoverUnpack",
+      "token": "0x060000c4",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "DiscoverFile",
+      "token": "0x060000c5",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetOTADeviceList",
+      "token": "0x060000c6",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "UpdateDisplayFW",
+      "token": "0x060000c7",
+      "parameters": [
+        "string",
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetGenesysDriverVersion",
+      "token": "0x060000c8",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "CheckAndInstallGenesysDriver",
+      "token": "0x060000c9",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "CheckUpstreamCable",
+      "token": "0x060000ca",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "FWUpdateFailedNextTime",
+      "token": "0x060000cb",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetMonitorCount",
+      "token": "0x060000cc",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetMonitorName",
+      "token": "0x060000cd",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "MonitorChange",
+      "token": "0x060000ce",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetMonitor",
+      "token": "0x060000cf",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetSupport",
+      "token": "0x060000d0",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GameMode",
+      "token": "0x060000d1",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetGameModeData",
+      "token": "0x060000d2",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetMonitorGameMode",
+      "token": "0x060000d3",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetShadowControl",
+      "token": "0x060000d4",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetGameColor",
+      "token": "0x060000d5",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetSaturationOrHue",
+      "token": "0x060000d6",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetLuminance",
+      "token": "0x060000d7",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetContrast",
+      "token": "0x060000d8",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetFrameCounter",
+      "token": "0x060000d9",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetColorTemplate",
+      "token": "0x060000da",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetVideoGainDriveRed",
+      "token": "0x060000db",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetVideoGainDriveGreen",
+      "token": "0x060000dc",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetVideoGainDriveBlue",
+      "token": "0x060000dd",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetOverDrive",
+      "token": "0x060000de",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetGamma",
+      "token": "0x060000df",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetDCBModel",
+      "token": "0x060000e0",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetDialPoint",
+      "token": "0x060000e1",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetDCR",
+      "token": "0x060000e2",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetGameSync",
+      "token": "0x060000e3",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GameSyncStart",
+      "token": "0x060000e4",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GameModeStart",
+      "token": "0x060000e5",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GameModeSet",
+      "token": "0x060000e6",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "LowBlueModel",
+      "token": "0x060000e7",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetLowBlueModel",
+      "token": "0x060000e8",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "ECOMode",
+      "token": "0x060000e9",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetECOMode",
+      "token": "0x060000ea",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetECOModeData",
+      "token": "0x060000eb",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetActivationTimer",
+      "token": "0x060000ec",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetStandbyTimer",
+      "token": "0x060000ed",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetShutdownTimer",
+      "token": "0x060000ee",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetActivationShutdown",
+      "token": "0x060000ef",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetHourMinute",
+      "token": "0x060000f0",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetDayOfWeeks",
+      "token": "0x060000f1",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetLightFX",
+      "token": "0x060000f2",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetLEDColor",
+      "token": "0x060000f3",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetLightFX",
+      "token": "0x060000f4",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetLEDIntensity",
+      "token": "0x060000f5",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetLightFXMode",
+      "token": "0x060000f6",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetSetPattern",
+      "token": "0x060000f7",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetPatternUserDefine",
+      "token": "0x060000f8",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetDisPlay",
+      "token": "0x060000f9",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetUsbCharing",
+      "token": "0x060000fa",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetScreenDisplaySetting",
+      "token": "0x060000fb",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetOrientation",
+      "token": "0x060000fc",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetImageRatio",
+      "token": "0x060000fd",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetColorGamut",
+      "token": "0x060000fe",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetLocalDimming",
+      "token": "0x060000ff",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetMute",
+      "token": "0x06000100",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetVolume",
+      "token": "0x06000101",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetSource",
+      "token": "0x06000102",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetTransparence",
+      "token": "0x06000103",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetHDR",
+      "token": "0x06000104",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetHDR",
+      "token": "0x06000105",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetMonitorHDR",
+      "token": "0x06000106",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "read"
+    },
+    {
+      "name": "SetMonitorHDR",
+      "token": "0x06000107",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "GetVGA",
+      "token": "0x06000108",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetClock",
+      "token": "0x06000109",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetPhase",
+      "token": "0x0600010a",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetSharpness",
+      "token": "0x0600010b",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetHPosition",
+      "token": "0x0600010c",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetVPosition",
+      "token": "0x0600010d",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetVGAAuto",
+      "token": "0x0600010e",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetHotKey",
+      "token": "0x0600010f",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "HotKeyEnable",
+      "token": "0x06000110",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetHotKey",
+      "token": "0x06000111",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "HotKeyRun",
+      "token": "0x06000112",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetOLEDPanelCareInfo",
+      "token": "0x06000113",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetE2A0Profile",
+      "token": "0x06000114",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetE2A0_ExternOSD",
+      "token": "0x06000115",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetE2A0_ExternOSD_Uncached",
+      "token": "0x06000116",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "Test",
+      "token": "0x06000117",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "RequestMsg",
+      "token": "0x06000118",
+      "parameters": [
+        "class:549"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "DtsOpen",
+      "token": "0x06000119",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "DtsClose",
+      "token": "0x0600011a",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetDtsData",
+      "token": "0x0600011b",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetAPO",
+      "token": "0x0600011c",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetAutoContentMode",
+      "token": "0x0600011d",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetSpatial",
+      "token": "0x0600011e",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetCurrentOperateMode",
+      "token": "0x0600011f",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetPreset",
+      "token": "0x06000120",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetVirtualization",
+      "token": "0x06000121",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetLoudnessControl",
+      "token": "0x06000122",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetDialogEnhancement",
+      "token": "0x06000123",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetRooms",
+      "token": "0x06000124",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetBassTbhdx",
+      "token": "0x06000125",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetHeadphoneEq",
+      "token": "0x06000126",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetGraphicEq",
+      "token": "0x06000128",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GraphicEqRest",
+      "token": "0x06000129",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetGeqBandGain",
+      "token": "0x0600012a",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SaveGeqBandGain",
+      "token": "0x0600012b",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetExtraOperate",
+      "token": "0x0600012c",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "EnableFancyZones",
+      "token": "0x0600012d",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "StartFancyZonesEditor",
+      "token": "0x0600012e",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetFancyZonesVersion",
+      "token": "0x0600012f",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetFancyZonesData",
+      "token": "0x06000130",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetFancyZonesSetting",
+      "token": "0x06000131",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GameDispaly",
+      "token": "0x06000132",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetGameList",
+      "token": "0x06000133",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetEventList",
+      "token": "0x06000134",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GameChange",
+      "token": "0x06000135",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GameStatus",
+      "token": "0x06000136",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GameSwitchSet",
+      "token": "0x06000137",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetDefaultLight",
+      "token": "0x06000138",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "LightDataRefush",
+      "token": "0x06000139",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "EventTest",
+      "token": "0x0600013a",
+      "parameters": [
+        "string",
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetBrightness",
+      "token": "0x0600013b",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetBrightness",
+      "token": "0x0600013c",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "EqumentCancel",
+      "token": "0x0600013d",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "KMStart",
+      "token": "0x0600013e",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "KMTest",
+      "token": "0x0600013f",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "SyncTest",
+      "token": "0x06000140",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "GetUsbList",
+      "token": "0x06000141",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "read"
+    },
+    {
+      "name": "Start",
+      "token": "0x06000142",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GtoolDetection",
+      "token": "0x06000143",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "Detection",
+      "token": "0x06000144",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "GetHIDD_ATTRIBUTES",
+      "token": "0x06000145",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetDevice",
+      "token": "0x06000146",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": false,
+      "kind": "read"
+    },
+    {
+      "name": "MacroSuff",
+      "token": "0x06000147",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetDeviceList",
+      "token": "0x06000148",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "read"
+    },
+    {
+      "name": "GetFacturerList",
+      "token": "0x06000149",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "read"
+    },
+    {
+      "name": "SystemLanguage",
+      "token": "0x0600014a",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetMacAddress",
+      "token": "0x0600014b",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetGlobal",
+      "token": "0x0600014c",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetRunStartUp",
+      "token": "0x0600014d",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetAlwaysTop",
+      "token": "0x0600014e",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetSyncMessage",
+      "token": "0x0600014f",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "Installation",
+      "token": "0x06000150",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "CheckSoftware",
+      "token": "0x06000151",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "GetFirmwareList",
+      "token": "0x06000152",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetFirmware",
+      "token": "0x06000153",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetDeviceInfo",
+      "token": "0x06000154",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetEqumentStatus",
+      "token": "0x06000155",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "Effect_CheckDynamicLightingEnabled",
+      "token": "0x06000156",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "Effect_OpenDynamicLightingSetting",
+      "token": "0x06000157",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "OnConnectedAsync",
+      "token": "0x06000159",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "TimerGameSync",
+      "token": "0x0600015b",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "TimerECOModeRun",
+      "token": "0x0600015c",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "GMenuDetection",
+      "token": "0x0600015d",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GMenuTest",
+      "token": "0x0600015e",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "AudioPeaksRun",
+      "token": "0x0600015f",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "CurDPIChange",
+      "token": "0x06000161",
+      "parameters": [
+        "valuetype:601",
+        "u1"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "CurModelChange",
+      "token": "0x06000162",
+      "parameters": [
+        "valuetype:601",
+        "u1"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "CurProfileChange",
+      "token": "0x06000163",
+      "parameters": [
+        "valuetype:601",
+        "u1"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "GetKeyList",
+      "token": "0x06000164",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "LeftHandModeChange",
+      "token": "0x06000165",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetSmartKeyTime",
+      "token": "0x06000166",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "KeyMacroSet",
+      "token": "0x06000167",
+      "parameters": [
+        "string",
+        "string",
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MacroSumbit",
+      "token": "0x06000168",
+      "parameters": [
+        "string",
+        "string",
+        "string",
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetMacroList",
+      "token": "0x06000169",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetMacro",
+      "token": "0x0600016a",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "MacroAdd",
+      "token": "0x0600016b",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MacroUpdate",
+      "token": "0x0600016c",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MacroRename",
+      "token": "0x0600016d",
+      "parameters": [
+        "string",
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MacroDel",
+      "token": "0x0600016e",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MacroImport",
+      "token": "0x0600016f",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MacroExport",
+      "token": "0x06000170",
+      "parameters": [
+        "string",
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetHotKeyList",
+      "token": "0x06000171",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "HotKeyOK",
+      "token": "0x06000172",
+      "parameters": [
+        "string",
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetGameMode",
+      "token": "0x06000173",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "SetGameMode",
+      "token": "0x06000174",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetSensitiveData",
+      "token": "0x06000175",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "DelayTimeChanged",
+      "token": "0x06000176",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SpeedChanged",
+      "token": "0x06000177",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "RateChanged",
+      "token": "0x06000178",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "DPIChange",
+      "token": "0x06000179",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "DPIEnabled",
+      "token": "0x0600017a",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "PollingTypeChange",
+      "token": "0x0600017b",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "DoubleClickChange",
+      "token": "0x0600017c",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "PointEnhanceChange",
+      "token": "0x0600017d",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "PointSpeedChange",
+      "token": "0x0600017e",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "ScrollSpeedChanged",
+      "token": "0x06000180",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "Calibration",
+      "token": "0x06000181",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "CDeviceAZ2Handle_ECalibrationEvent",
+      "token": "0x06000182",
+      "parameters": [
+        "valuetype:601",
+        "string"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "CheckReset",
+      "token": "0x06000183",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetLightData",
+      "token": "0x06000184",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "CurLightEvent",
+      "token": "0x06000185",
+      "parameters": [
+        "valuetype:601"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "LightData",
+      "token": "0x06000186",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "SyncAdd",
+      "token": "0x06000187",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "EffectEnable",
+      "token": "0x06000188",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "EffectChanged",
+      "token": "0x06000189",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "EffectSpeedChanged",
+      "token": "0x0600018b",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "BrightnessChanged",
+      "token": "0x0600018c",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "StopTimechanged",
+      "token": "0x0600018d",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "LightWise",
+      "token": "0x0600018e",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "LightTypeChange",
+      "token": "0x0600018f",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "LightEffectChanged",
+      "token": "0x06000190",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetDPIColor",
+      "token": "0x06000191",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetButtonColor",
+      "token": "0x06000192",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "ButtonColor",
+      "token": "0x06000193",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "ButtonColorSend",
+      "token": "0x06000194",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "SetKeyColors",
+      "token": "0x06000195",
+      "parameters": [
+        "string",
+        "string",
+        "string",
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "CheckDeviceAccessible",
+      "token": "0x06000196",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetRenderData",
+      "token": "0x06000197",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetSupportFeatures",
+      "token": "0x06000198",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "MuteChanged",
+      "token": "0x06000199",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VirtualBassChanged",
+      "token": "0x0600019a",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VirtualSurroundChanged",
+      "token": "0x0600019c",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VolumeChanged",
+      "token": "0x0600019d",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VirtualBassModeChanged",
+      "token": "0x0600019f",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VirtualBassLevelChanged",
+      "token": "0x060001a0",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VirtualBassCutOffFrequencyChanged",
+      "token": "0x060001a1",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VoiceClarityLevelChanged",
+      "token": "0x060001a2",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VoiceClarityNoiseSuppressionLevelChanged",
+      "token": "0x060001a3",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VirtualSurroundModeChanged",
+      "token": "0x060001a4",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "VirtualSurroundRoomChanged",
+      "token": "0x060001a5",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "RenderSampleRateChanged",
+      "token": "0x060001a6",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "RenderBitDepthChanged",
+      "token": "0x060001a7",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "PlayTestAudio",
+      "token": "0x060001a8",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetCaptureVolumeLock",
+      "token": "0x060001a9",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetSideTone",
+      "token": "0x060001ab",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SetDefaultSoundDevice",
+      "token": "0x060001ac",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "GamingVolumeScalarChanged",
+      "token": "0x060001ad",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "AudioModeChanged",
+      "token": "0x060001ae",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetAudioPeaks",
+      "token": "0x060001af",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetCaptureData",
+      "token": "0x060001b0",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "CaptureMuteChanged",
+      "token": "0x060001b1",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MagicVoiceChanged",
+      "token": "0x060001b2",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MonitorVolumeChanged",
+      "token": "0x060001b3",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MonitorVolumeScalarChanged",
+      "token": "0x060001b4",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "CaptureBitDepthChanged",
+      "token": "0x060001b5",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "CaptureSampleRateChanged",
+      "token": "0x060001b6",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "MagicVoiceSelectionChanged",
+      "token": "0x060001b7",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "NoiseReductionChanged",
+      "token": "0x060001b8",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "NoiseReductionLevelChanged",
+      "token": "0x060001b9",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "DeviceChange",
+      "token": "0x060001ba",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetProfile",
+      "token": "0x060001bb",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "ProfileChange",
+      "token": "0x060001bc",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetProlist",
+      "token": "0x060001bd",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetProfileDicList",
+      "token": "0x060001be",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "ProfileAdd",
+      "token": "0x060001bf",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "ProfileUpdate",
+      "token": "0x060001c0",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "ProfileRename",
+      "token": "0x060001c1",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "ProfileImport",
+      "token": "0x060001c2",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "ProfileSuffix",
+      "token": "0x060001c3",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "ProfileExport",
+      "token": "0x060001c4",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "ProfileDel",
+      "token": "0x060001c5",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetModelFile",
+      "token": "0x060001c6",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "ModelFileChange",
+      "token": "0x060001c7",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "Cancel",
+      "token": "0x060001c8",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "CancelAll",
+      "token": "0x060001c9",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "LightCancel",
+      "token": "0x060001ca",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "Apply",
+      "token": "0x060001cb",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "Reset",
+      "token": "0x060001cc",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "GetSoftProfileList",
+      "token": "0x060001cd",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "read"
+    },
+    {
+      "name": "GetProcess",
+      "token": "0x060001ce",
+      "parameters": [],
+      "uiReferenced": false,
+      "kind": "read"
+    },
+    {
+      "name": "SetSoftProfile",
+      "token": "0x060001cf",
+      "parameters": [
+        "string",
+        "string",
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "RemoveSoftProfile",
+      "token": "0x060001d0",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "SoftProfile",
+      "token": "0x060001d1",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "ProfileRefush",
+      "token": "0x060001d2",
+      "parameters": [
+        "bool"
+      ],
+      "uiReferenced": false,
+      "kind": "write"
+    },
+    {
+      "name": "Rescan",
+      "token": "0x060001d3",
+      "parameters": [],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "UpdateFirmware",
+      "token": "0x060001d4",
+      "parameters": [
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    },
+    {
+      "name": "UpdateDeviceFirmware",
+      "token": "0x060001d5",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "uiReferenced": true,
+      "kind": "write"
+    }
+  ]
+}
