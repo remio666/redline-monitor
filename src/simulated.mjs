@@ -155,6 +155,34 @@ export class SimulatedBridge {
   failNext(match, error = "模拟通信失败") {
     this.failures.push({ match, error });
   }
+  // Hot-plug fault injection. Like Windows re-enumeration, the remaining screens
+  // are renumbered, so a stale display index may now point at another monitor.
+  unplug(id) {
+    const screen = this.screens.find((s) => s.id === id);
+    if (!screen) throw Error("模拟显示器不存在");
+    (this.detached ??= []).push(screen);
+    this.screens = this.screens.filter((s) => s !== screen);
+    this.reindex();
+  }
+  plug(id) {
+    const screen = this.detached?.find((s) => s.id === id);
+    if (!screen) throw Error("模拟显示器未拔出");
+    this.detached = this.detached.filter((s) => s !== screen);
+    this.screens.push(screen);
+    this.reindex();
+  }
+  reorder(ids) {
+    if (
+      ids.length !== this.screens.length ||
+      ids.some((id) => !this.screens.some((s) => s.id === id))
+    )
+      throw Error("模拟显示器顺序无效");
+    this.screens = ids.map((id) => this.screens.find((s) => s.id === id));
+    this.reindex();
+  }
+  reindex() {
+    this.screens.forEach((s, i) => (s.index = i));
+  }
   async request(c) {
     if (!this.process) throw Error("模拟通信未启动");
     this.history.push(structuredClone(c));
