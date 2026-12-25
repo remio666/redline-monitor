@@ -16,7 +16,7 @@ export class NativeBridge {
     await new Promise((resolve, reject) => {
       this.process = spawn(
         path.join(
-          this.root.replace(/app\.asar$/, "app.asar.unpacked"),
+          this.root,
           "src/native/" + (this.filename || "DirectMonitorBridge.exe"),
         ),
         this.bin ? [this.bin] : [],

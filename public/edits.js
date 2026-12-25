@@ -1,3 +1,5 @@
+// Optimistic values for settings on their way to the monitor. A newer edit always
+// wins over an older reply.
 export class ControlEdits {
   constructor({ post, changed, failed }) {
     this.post = post;
@@ -23,19 +25,14 @@ export class ControlEdits {
         .at(-1)?.value ?? control.value
     );
   }
-  status(state, key) {
+  phase(state, key) {
     const own = this.get(state.selected, key);
-    if (own?.phase === "waiting") return "等待应用";
-    if (
-      own?.phase === "applying" ||
-      state.pendingControls?.some(
-        (e) => e.monitor === state.selected && e.key === key,
-      )
+    if (own && own.phase !== "superseded") return own.phase;
+    return state.pendingControls?.some(
+      (e) => e.monitor === state.selected && e.key === key,
     )
-      return "正在应用 · 等待回读";
-    if (own?.phase === "confirmed") return "已回读确认";
-    if (own?.phase === "error") return "未确认 · 请重试";
-    return "";
+      ? "applying"
+      : "";
   }
   submit(monitor, key, value, delayed = false) {
     const id = monitor + ":" + key;
@@ -73,7 +70,7 @@ export class ControlEdits {
               this.items.delete(id);
               this.changed();
             }
-          }, 2600);
+          }, 1600);
       }
     };
     if (delayed) edit.timer = setTimeout(send, 120);

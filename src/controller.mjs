@@ -24,6 +24,11 @@ import {
   finishGameState,
   updateGameAutomation,
 } from "./game.mjs";
+// Local calendar day as YYYY-MM-DD, independent of the runtime's locale data.
+export const dayKey = (date) =>
+  [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((n) => String(n).padStart(2, "0"))
+    .join("-");
 export class Controller extends EventEmitter {
   constructor(root, dataPath, { simulate = false, native } = {}) {
     super();
@@ -1341,7 +1346,7 @@ export class Controller extends EventEmitter {
         )
           power = 4;
       }
-      const stamp = now.toLocaleDateString("en-CA");
+      const stamp = dayKey(now);
       if (
         eco.ActivationShutdown &&
         (eco.DayOfWeeks || []).map(Number).includes(now.getDay()) &&
@@ -1389,7 +1394,7 @@ export class Controller extends EventEmitter {
       display: this.nativeIndex,
       code: 214,
     });
-    const key = new Date().toLocaleDateString("en-CA");
+    const key = dayKey(new Date());
     const usage = this.config.usage[key] || {
       connectedSeconds: 0,
       activeSeconds: 0,

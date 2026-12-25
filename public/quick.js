@@ -1,195 +1,154 @@
-import { ControlEdits } from "./control-edits.js";
-import { applyAppearance } from "./workspace.js";
-const $ = (selector) => document.querySelector(selector);
-const escape = (value) =>
-  String(value ?? "").replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
+import { $, escape, morph, isDragging } from "./dom.js";
+import { icon, needsConfirm } from "./catalog.js";
+import { ControlEdits } from "./edits.js";
+import { row } from "./controls.js";
+import { picture, sceneArt, sceneStyle } from "./scene-art.js";
+import { connect, request, shell, windowAction } from "./transport.js";
+
+const panel = $("#panel");
 let state,
-  token,
-  dragging = false,
-  theme = "dark",
-  lastMarkup = "";
-const message = (text) => {
-  $("#quick-message").hidden = !text;
-  $("#quick-message").textContent = text;
+  message = "",
+  question = null,
+  timer;
+document.body.insertAdjacentHTML("afterbegin", sceneArt);
+const post = (route, data) =>
+  request(route, { monitor: state?.selected, ...data });
+const say = (text) => {
+  message = text;
+  clearTimeout(timer);
+  timer = setTimeout(() => ((message = ""), draw()), 4000);
+  draw();
 };
-async function post(route, payload = {}) {
-  const response = await fetch("/api/" + route, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Redline-Token": token },
-    body: JSON.stringify({ monitor: state.selected, ...payload }),
-  });
-  const data = await response.json();
-  if (!response.ok) throw Error(data.error);
-  state = data.state;
-  render();
-  return data.result;
-}
 const edits = new ControlEdits({
-  post: (p) => post("control", p),
-  changed: () => render(),
-  failed: async (error) => {
-    message(error.message);
-    try {
-      state = await (await fetch("/api/state")).json();
-      render();
-    } catch {}
-  },
+  post: (payload) => post("control", payload),
+  changed: () => draw(),
+  failed: (error) => say(error.message),
 });
-function range(key, title, symbol) {
-  const c = state.controls.find((c) => c.key === key);
-  if (!c) return "";
-  const value = edits.value(state, c),
-    locked =
-      !c.editable ||
-      state.pendingMode ||
-      (state.busy && state.busyKind !== "controls");
-  return `<div class="quick-range"><div class="quick-label"><label for="quick-${key}">${symbol} &nbsp;${title}</label><b data-value="${key}">${c.editable ? value : "—"}</b></div><input id="quick-${key}" type="range" min="0" max="${c.max}" step="${c.step || 1}" value="${value ?? 0}" data-control="${key}" style="--progress:${(value / (c.max || 1)) * 100}%" ${locked ? "disabled" : ""}><small class="quick-feedback" role="status">${escape(edits.status(state, key) || (c.editable ? "显示器硬件调节" : c.reason || "当前不可调"))}</small></div>`;
-}
-function render() {
-  if (!state || dragging) return;
-  const focus = document.activeElement?.id;
-  const busy = state.busy || edits.pending(state.selected);
-  const input = state.controls.find((c) => c.key === "OP_60_InputSource");
-  const profiles = state.profiles.filter((p) => p.monitor === state.selected);
-  const sync = state.data.GameSync?.Tag?.GameSyncChgMode?.Value;
-  const history = state.pictures?.history.find((h) => !h.undoneAt);
-  const markup = `${state.simulated ? '<div class="simulation-banner"><span class="simulation-dot"></span>模拟模式 · 仅操作虚拟显示器</div>' : ""}<section class="quick-device"><label for="quick-device">当前显示器</label><select id="quick-device" ${busy ? "disabled" : ""}>${state.devices.map((d) => `<option value="${escape(d.MonitorName)}" ${d.MonitorName === state.selected ? "selected" : ""}>${escape(d.DisplayName || d.MonitorName)}</option>`).join("")}</select><small><i class="status-dot"></i>${state.error ? escape(state.error) : state.driverConnected ? "已连接" : "未连接"} · 游戏联动${sync ? "已开启" : "未开启"}</small></section><section class="quick-card">${range("OP_10_Luminance", "亮度", "☀")}${range("OP_62_AudioSpeakerVolume", "音量", "♫")}</section><section class="quick-card"><div class="quick-select"><label for="quick-input">输入源</label><select id="quick-input" ${busy || !input?.editable ? "disabled" : ""}>${input?.options.map((o) => `<option value="${o.value}" ${o.value === input.value ? "selected" : ""}>${escape(o.label)}</option>`).join("") || "<option>不可用</option>"}</select></div><div class="quick-select"><label for="quick-scene">场景</label><select id="quick-scene" ${busy || !profiles.length ? "disabled" : ""}><option value="">${profiles.length ? "选择场景…" : "在控制中心创建场景"}</option>${profiles.map((p) => `<option value="${p.id}">${escape(p.name)}</option>`).join("")}</select></div></section><button class="quick-history" data-window="history"><span>↺</span><div><b>画面快照与撤销</b><small>${history ? escape(history.label) + " · 查看并撤销" : "保存满意画面，找回熟悉的设置"}</small></div><span>›</span></button>`;
-  if (lastMarkup !== markup) {
-    $("#quick-content").innerHTML = markup;
-    lastMarkup = markup;
-    document.getElementById(focus)?.focus();
-  }
-}
-async function confirm(title, description, rows = []) {
-  $("#confirm-title").textContent = title;
-  $("#confirm-description").textContent = description;
-  $("#confirm-changes").innerHTML = rows
-    .map(
-      (r) =>
-        `<div><span>${escape(r.label)}</span><b>${escape(r.previous)} → ${escape(r.next)}</b></div>`,
-    )
-    .join("");
-  const dialog = $("#quick-confirm");
-  dialog.returnValue = "";
-  dialog.showModal();
-  return new Promise((resolve) =>
-    dialog.addEventListener(
-      "close",
-      () => resolve(dialog.returnValue === "apply"),
-      { once: true },
-    ),
-  );
-}
-document.addEventListener("click", (event) => {
-  const action = event.target.closest("[data-window]")?.dataset.window;
-  if (action) window.redlineWindow?.action(action);
-});
-document.addEventListener("pointerdown", (event) => {
-  if (event.target.type === "range") dragging = true;
-});
-for (const type of ["pointerup", "pointercancel"])
-  document.addEventListener(type, () => {
-    dragging = false;
-    setTimeout(render, 0);
+const find = (key) => state.controls.find((c) => c.key === key);
+let frame;
+function draw() {
+  frame ??= requestAnimationFrame(() => {
+    frame = null;
+    paint();
   });
-document.addEventListener("input", (event) => {
-  const e = event.target;
-  if (!e.dataset.control) return;
-  e.style.setProperty(
-    "--progress",
-    (Number(e.value) / Number(e.max)) * 100 + "%",
+}
+function paint() {
+  if (!state) return;
+  const latest = state.pictures.history?.find((h) => !h.undoneAt),
+    disabled = state.busy ? "disabled" : "";
+  const scene = (p) => {
+    const read = (key) =>
+      key in p.values ? { value: p.values[key], max: find(key)?.max } : null;
+    return `<button class="scene-tile" data-k="${p.id}" data-scene="${p.id}" ${disabled}>${picture(sceneStyle(read))}<b>${escape(p.name)}</b></button>`;
+  };
+  morph(
+    panel,
+    question
+      ? `<section class="question" data-k="question"><b>${escape(question.title)}</b><p>${escape(question.text)}</p><footer><button class="button" data-answer="">取消</button><button class="button primary" data-answer="yes">切换</button></footer></section>`
+      : `<header data-k="header">${state.devices.length > 1 ? `<select id="device" aria-label="当前显示器" ${disabled}><button><selectedcontent></selectedcontent></button>${state.devices.map((d) => `<option value="${escape(d.id)}" ${d.id === state.selected ? "selected" : ""}>${escape(d.name)}</option>`).join("")}</select>` : `<b>${escape(state.devices[0]?.name || "未连接显示器")}</b>`}<button class="tool" data-do="undo" aria-label="撤销" title="${latest ? "撤销：" + escape(latest.label) : "没有可撤销的调整"}" ${latest && !state.busy ? "" : "disabled"}>${icon("undo")}</button></header>
+${state.error ? `<p class="problem" data-k="problem">${escape(state.error)}<button class="link" data-do="refresh">重新连接</button></p>` : ""}
+<section data-k="rows">${row(find("OP_10_Luminance"), state, edits)}${row(find("OP_62_AudioSpeakerVolume"), state, edits, { name: "音量" })}${row(find("OP_60_InputSource"), state, edits)}</section>
+${state.profiles.length ? `<section class="scene-strip" data-k="scenes">${state.profiles.map(scene).join("")}</section>` : ""}
+<footer data-k="footer"><span role="status">${escape(message || (state.simulated ? "模拟模式" : ""))}</span><button class="link" data-window="main">控制中心</button><button class="link" data-window="quit">退出</button></footer>`,
   );
-  document.querySelector(`[data-value="${e.dataset.control}"]`).textContent =
-    e.value;
-  edits.submit(state.selected, e.dataset.control, e.value, true);
-});
-document.addEventListener("change", async (event) => {
-  const e = event.target;
-  message("");
+}
+const run = async (work) => {
   try {
-    if (e.dataset.control)
-      await edits.submit(state.selected, e.dataset.control, e.value);
-    if (e.id === "quick-device") await post("select", { name: e.value });
-    if (e.id === "quick-input") {
-      const target = e.value,
-        monitor = state.selected,
-        label = e.selectedOptions[0].textContent;
-      if (
-        await confirm(
-          "切换到 " + label,
-          "切换后画面可能暂时消失，请确认该接口已连接设备。",
-        )
-      )
-        await post("control", {
-          key: "OP_60_InputSource",
-          value: Number(target),
-          monitor,
-        });
-      lastMarkup = "";
-      render();
-    }
-    if (e.id === "quick-scene" && e.value) {
-      const id = e.value,
-        monitor = state.selected;
-      const rows = await post("profile/preview", { id });
-      if (
-        await confirm(
-          "应用场景",
-          "预览变化，应用完成后逐项回读确认。",
-          rows.filter((r) => r.changed),
-        )
-      ) {
-        if (state.selected !== monitor)
-          throw Error("显示器已切换，请重新选择场景");
-        const result = await post("profile/apply", { id });
-        message(
-          result.confirmed ? "场景已应用并回读确认" : "应用失败，已回退原画面",
-        );
-      }
-      lastMarkup = "";
-      render();
-    }
+    await work();
   } catch (error) {
-    message(error.message);
-    lastMarkup = "";
-    render();
+    say(error.message);
+    panel.__html = null;
+  }
+};
+const ask = (title, text) =>
+  new Promise((resolve) => {
+    question = { title, text, resolve };
+    draw();
+  });
+function answer(value) {
+  const { resolve } = question;
+  question = null;
+  draw();
+  resolve(value);
+}
+async function setControl(key, value, delayed) {
+  if (!needsConfirm[key])
+    return edits.submit(state.selected, key, value, delayed);
+  const label = find(key).options.find(
+    (o) => String(o.value) === String(value),
+  )?.label;
+  if (await ask(`切换到“${label}”？`, needsConfirm[key]))
+    await post("control", { key, value: Number(value) });
+}
+const undo = async () => {
+  const latest = state.pictures.history?.find((h) => !h.undoneAt);
+  if (!latest || edits.pending(state.selected)) return;
+  await post("picture/restore", { kind: "undo", id: latest.id });
+  say(`已撤销：${latest.label}`);
+};
+document.addEventListener("click", (event) => {
+  const el = event.target.closest("button");
+  if (!el || el.disabled) return;
+  const d = el.dataset;
+  if (d.window) windowAction(d.window);
+  else if (d.answer !== undefined) answer(d.answer === "yes");
+  else if (d.do === "undo") run(undo);
+  else if (d.do === "refresh") run(() => post("refresh"));
+  else if (d.option && el.getAttribute("aria-checked") !== "true")
+    run(() => setControl(d.option, d.value));
+  else if (d.scene)
+    run(async () => {
+      const { name } = state.profiles.find((p) => p.id === d.scene),
+        result = await post("profile/apply", { id: d.scene });
+      say(result.confirmed ? `已切换到“${name}”` : "没有应用成功，画面已恢复");
+    });
+});
+document.addEventListener("input", ({ target: el }) => {
+  if (!el.dataset.range) return;
+  const c = find(el.dataset.range);
+  el.parentElement.style.setProperty("--p", (el.value / c.max) * 100 + "%");
+  el.closest(".row").querySelector(".number").value = el.value;
+  run(() => setControl(c.key, el.value, true));
+});
+document.addEventListener("change", ({ target: el }) => {
+  if (el.id === "device") run(() => post("select", { name: el.value }));
+  else if (el.dataset.range) run(() => setControl(el.dataset.range, el.value));
+  else if (el.dataset.choice)
+    run(() => setControl(el.dataset.choice, el.value));
+  else if (el.dataset.number) {
+    const c = find(el.dataset.number),
+      n = Math.round(Number(el.value) / c.step) * c.step;
+    if (Number.isFinite(n) && el.value.trim() !== "")
+      run(() => setControl(c.key, Math.max(0, Math.min(c.max, n))));
+    panel.__html = null;
+    draw();
   }
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !$("#quick-confirm").open)
-    window.redlineWindow?.action("close");
+  if (event.key !== "Escape") return;
+  if (question) answer(false);
+  else windowAction("close");
 });
-window.redlineWindow?.onAppearance((value) => {
-  theme = applyAppearance(value);
-});
-window.redlineWindow?.onQuickOpen(() => {
-  document.body.classList.remove("opening");
-  requestAnimationFrame(() => document.body.classList.add("opening"));
-});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () =>
-  applyAppearance(theme),
-);
-theme = applyAppearance(
-  (await window.redlineWindow?.getAppearance()) ||
-    localStorage.getItem("redline-appearance") ||
-    "dark",
-);
-try {
-  state = await (await fetch("/api/state")).json();
-  token = state.token;
-  render();
-  const events = new EventSource("/api/events");
-  events.onmessage = (event) => {
-    state = JSON.parse(event.data);
-    render();
-  };
-  events.onerror = () => message("本地服务连接中断，请打开控制中心检查连接");
-} catch (error) {
-  message(error.message);
-}
+new ResizeObserver(() =>
+  shell({
+    kind: "height",
+    value: Math.ceil(panel.getBoundingClientRect().height),
+  }),
+).observe(panel);
+connect({
+  state(next) {
+    state = next;
+    if (!isDragging()) draw();
+  },
+  appearance() {},
+  shown() {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      panel.animate(
+        [
+          { opacity: 0, transform: "translateY(18px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 240, easing: "cubic-bezier(.2,.8,.2,1)" },
+      );
+  },
+}).catch((error) => (panel.textContent = error.message));

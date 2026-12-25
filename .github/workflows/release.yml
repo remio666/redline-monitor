@@ -14,7 +14,6 @@ jobs:
     runs-on: windows-latest
     env:
       REDLINE_NO_HARDWARE: "1"
-      CSC_IDENTITY_AUTO_DISCOVERY: "false"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,9 +30,11 @@ jobs:
           $version = (Get-Content package.json | ConvertFrom-Json).version
           if ($env:RELEASE_TAG -ne "v$version") { throw 'Tag and package version must match' }
       - run: npm ci
+      - run: npm run deps
       - run: npm test
-      - run: npm run test:desktop
+      - run: npm run test:host
       - run: npm run build
+      - run: npm run test:desktop
       - run: npm run verify:package
       - run: npm run release:package
       - name: Publish release

@@ -97,7 +97,16 @@ public static class DirectMonitorBridge {
   if(action=="set"){bool ok=SetVCPFeature(t.handle,(byte)code,(uint)value);return ok?(object)new {code=0,Value=value,MaxValue=0,backend="windows-ddcci"}:NvI2c.Write(t.device,new byte[]{3,(byte)code,(byte)(value>>8),(byte)value});}
   uint type,read,max;bool readOk=GetVCPFeatureAndVCPFeatureReply(t.handle,(byte)code,out type,out read,out max);return readOk?(object)new {code=0,Value=read,MaxValue=max,backend="windows-ddcci"}:NvI2c.Read(t.device,new byte[]{1,(byte)code},false);
  }
- public static void Main(string[] args){Console.OutputEncoding=new UTF8Encoding(false);Console.WriteLine("{\"ready\":true,\"backend\":\"windows-native\"}");string line;try{while((line=Console.ReadLine())!=null){object id=null;try{var c=json.Deserialize<Dictionary<string,object>>(line);id=c["id"];Console.WriteLine(json.Serialize(new {id=id,result=Run(c)}));}catch(Exception e){Console.WriteLine(json.Serialize(new {id=id,error=e.Message}));}}}finally{foreach(var t in targets)if(t.handle!=IntPtr.Zero)DestroyPhysicalMonitor(t.handle);}}
+ // The application has no console, so the pipes are read and written directly as UTF-8.
+ public static void Main(){try{Serve(Run);}finally{foreach(var t in targets)if(t.handle!=IntPtr.Zero)DestroyPhysicalMonitor(t.handle);}}
+ public static void Serve(Func<Dictionary<string,object>,object> run){
+  var utf8=new UTF8Encoding(false);
+  using(var input=new System.IO.StreamReader(Console.OpenStandardInput(),utf8))
+  using(var output=new System.IO.StreamWriter(Console.OpenStandardOutput(),utf8){AutoFlush=true,NewLine="\n"}){
+   output.WriteLine("{\"ready\":true,\"backend\":\"windows-native\"}");string line;
+   while((line=input.ReadLine())!=null){object id=null;try{var c=json.Deserialize<Dictionary<string,object>>(line);id=c["id"];output.WriteLine(json.Serialize(new {id=id,result=run(c)}));}catch(Exception e){output.WriteLine(json.Serialize(new {id=id,error=e.Message}));}}
+  }
+ }
 }
 
 public static class NvI2c {

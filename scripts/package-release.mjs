@@ -15,7 +15,12 @@ fs.writeFileSync(
   path.join(directory, "Start-Simulation.cmd"),
   `@echo off\r\nsetlocal\r\nset "REDLINE_NO_HARDWARE=1"\r\nstart "" "%~dp0${executable}" --simulate\r\nendlocal\r\n`,
 );
-for (const file of ["README.md", "LICENSE", "CHANGELOG.md"])
+for (const file of [
+  "README.md",
+  "LICENSE",
+  "THIRD-PARTY-NOTICES.txt",
+  "CHANGELOG.md",
+])
   fs.copyFileSync(file, path.join(directory, file));
 const checksum = (file) =>
   crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");

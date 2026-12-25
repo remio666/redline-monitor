@@ -1,0 +1,37 @@
+[
+  {
+    "id": "microsoft.web.webview2",
+    "version": "1.0.4443.33",
+    "sha512": "iNDOkbiSHNefKVZGSZcs6gMuyCIAd874TL/OIjkQV0Bh40VZDe08eBF/DNA1DAWnvnQqpVyHbj2LGdP4NKpwOQ=="
+  },
+  {
+    "id": "jint",
+    "version": "4.18.2",
+    "sha512": "5S1hEELuuxka5xe9w6vtXT8Ghzvk/EVgXjvYf1jx7If6DDl+1BS3NsH4HOzJmjPmExvTwx6qD2kyLdY0nZJWXw=="
+  },
+  {
+    "id": "acornima",
+    "version": "1.9.6",
+    "sha512": "q4WAjjrc8afhgJ/zSK3UNbc/5roiszHp6WvKiX5L+Hhct5SHzC/bbu3FVzADAMFCFEIitxWuHaN8Sudt7An+MA=="
+  },
+  {
+    "id": "system.memory",
+    "version": "4.5.5",
+    "sha512": "6MjlNsl7lKw0Q8lAsw2tQ89ul9x6jD2Yk3EEj+dOFoYGOE9eAUO9wNhvd4O/n97oQXlkyzqKXXUnE+kLElFy3A=="
+  },
+  {
+    "id": "system.runtime.compilerservices.unsafe",
+    "version": "6.0.0",
+    "sha512": "1AVzAb5OxJNvJLnOADtexNmWgattm2XVOT3TjQTN7Dd4SqoSwai1CsN2fth42uQldJSQdz/sAec0+TzxBFgisw=="
+  },
+  {
+    "id": "system.buffers",
+    "version": "4.5.1",
+    "sha512": "gNphWOVbm89+C15jebnPRaYykU8De1PFv1YJV24814IfeGGVa3PXRHDS0MLlbdI1pe9Mpv/n4ZK4INwtAjqv8g=="
+  },
+  {
+    "id": "system.numerics.vectors",
+    "version": "4.5.0",
+    "sha512": "nATsBTD2CKr4AYN6eRszhX4sptImWmBJwB/U6XKCWWfnCcrTBw8XSCm3QA9gjppkHTr8OkXUY21MR91D3QZXsw=="
+  }
+]

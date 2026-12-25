@@ -2,6 +2,8 @@
 
 交接日期：2026-11-19（Asia/Singapore）。本文根据本地源码、Git 状态、构建脚本及已有验证记录编写。此次仅整理文档，没有启动应用、访问显示器或重新运行测试。
 
+> **2026-12-25 更新（0.6.0，分支 `redesign`）**：Electron 已换成原生外壳 + WebView2，前端全部重写。本文第 5、7、8 节已按新结构更新；其余章节记录的是 0.5.1 时的状态和历史。
+
 ## 1. 接手结论
 
 项目已有可运行、已公开发布的 v0.5.1。它是 Windows Electron 桌面显示器控制软件，采用自有控制后端；继续开发应从现有实现补齐能力和测试，不需要重新从 G-MENU 服务桥起步。
@@ -69,7 +71,7 @@ npm test
 npm run simulate:desktop
 ```
 
-若现有依赖已经可用，无须为了阅读代码重装。网页模拟预览为 `npm run simulate`，地址 `http://127.0.0.1:17323`；Electron 桌面会使用随机回环端口，托盘功能应在桌面版验证。
+若现有依赖已经可用，无须为了阅读代码重装。网页模拟预览为 `npm run simulate`，地址 `http://127.0.0.1:17323`；桌面版没有端口，托盘功能应在桌面版验证。
 
 需要隔离一次新的桌面演示数据时，在启动前设置：
 
@@ -81,31 +83,24 @@ npm run simulate:desktop
 
 通过回环 `/api/state` 确认 `simulated === true`、`backend.transport === 'simulated'`。`driverConnected` 在模拟器中也可能为真，不能据此判断是真实进程。不要把 GET 状态响应里的随机 token 写入文档、截图日志或公开 Issue。
 
-本地现成模拟启动器为 `dist/Redline-Monitor-0.5.1-Simulation.cmd`；ZIP 解压目录中的入口是 `Start-Simulation.cmd`。直接打开 EXE 会进入真实模式。旧的 `output/*session.json` 只是历史端口/PID记录，不能当作当前运行状态或照抄 PID 结束进程。
+直接打开 EXE 会进入真实模式。`npm run simulate:desktop` 使用 `output/desktop-simulation/`。
 
 ## 5. 架构和源码地图
 
-```text
-Electron 主进程 src/desktop.cjs
-  ├ 主窗口 public/index.html + app.js
-  ├ 托盘快控 public/quick.html + quick.js
-  └ 受限 preload IPC
-          ↓ 回环 HTTP API / SSE
-src/server.mjs → src/controller.mjs
-  ├ 参数校验 / 操作排他 / 请求队列 / 快照 / 事务恢复
-  └ src/direct.mjs（统一数据结构及本地自动化配置）
-       ├ SimulatedBridge（内存设备）
-       └ NativeBridge → 自有 DirectMonitorBridge.exe
-            ├ Windows DDC/CI
-            ├ NVIDIA NVAPI I²C
-            └ Windows 显示、HDR、窗口和空闲状态 API
-```
+结构图见 [architecture.md](architecture.md)。
 
 | 文件 | 修改入口与职责 |
 | --- | --- |
-| `src/desktop.cjs` | 主/快控窗口、托盘、单实例、快捷键、关闭与退出、外观持久化 |
-| `src/preload.cjs` | 窗口动作白名单、外观同步、历史页面导航事件 |
-| `src/server.mjs` | 仅绑定 127.0.0.1；静态文件、状态、SSE、POST token 与 Origin 检查 |
+| `src/host/Shell.cs` | 托盘、热键、单实例、外观、开机启动、关闭与退出、30 秒释放 WebView2 |
+| `src/host/WebWindow.cs` | 无边框窗口、内嵌资源与 CSP、页面消息 |
+| `src/host/ScriptHost.cs` / `runtime.mjs` / `main.mjs` | Jint 线程、Node 接口替身、核心入口 |
+| `src/api.mjs` | 桌面和浏览器预览共用的路由与精简界面状态 |
+| `src/server.mjs` | 浏览器预览，仅限模拟，不打包 |
+| `public/app.js` / `pages.js` | 主界面事件与各页面内容 |
+| `public/catalog.js` / `controls.js` | 页面、分组、说明文字；单个设置的控件 |
+| `public/dom.js` / `edits.js` / `transport.js` | 保留焦点的 DOM 更新、乐观值与合并、与核心通信 |
+| `public/scene-art.js` | 预览画面及参数到 CSS 变量的近似映射 |
+| `public/quick.js` | 快捷面板 |
 | `src/controller.mjs` | 调节、快照、HDR、显示模式、场景事务、恢复、自动化与关闭清理的核心 |
 | `src/controls.mjs` | 参数定义、页面归属、范围与枚举校验、原生请求映射 |
 | `src/protocol.mjs` / `protocol-data.json` | MCCS 能力字符串、嵌套扩展命名空间、支持位及协议数据 |
@@ -118,16 +113,9 @@ src/server.mjs → src/controller.mjs
 | `src/picture-history.mjs` | 画面快照、历史、1.8 秒连续操作合并、按设备最近顺序撤销 |
 | `src/profiles.mjs` | 场景安全键、应用顺序、差异、导入校验 |
 | `src/game.mjs` | 游戏进程绑定、进入应用、离开恢复 |
-| `public/app.js` | 主页面渲染、表单、API、搜索与交互状态；目前文件较大 |
-| `public/workspace.js` | 九页导航、页内标签、参数分组 |
-| `public/panels.js` | 场景和游戏联动等面板 |
-| `public/control-edits.js` | 前端 120ms 合并、释放即提交、乐观目标值、过期响应抑制 |
-| `public/picture-history.js` | 快照卡片、历史与撤销视图 |
-| `public/quick.js` / `quick.css` | 快控操作、状态共享、确认弹窗和面板外观 |
-| `public/styles.css` / `motion.css` | 主界面主题、布局、动画与减少动态效果支持 |
 | `research/api-catalog.json` | 运行必需的接口目录；构造 Controller 时加载并过滤，不能因目录叫 research 就删除 |
 
-`server.mjs` 使用静态文件白名单。拆出新的前端模块后必须同时补路由，否则浏览器加载会 404。
+`scripts/build.mjs` 会自动内嵌 `public/` 和 `src/` 的脚本，新增文件无需登记。
 
 ## 6. 必须保留的行为与数据约定
 
@@ -153,9 +141,8 @@ src/server.mjs → src/controller.mjs
 | 运行方式 | 数据位置 |
 | --- | --- |
 | 网页模拟 | 工作区 `output/simulation-data/` |
-| 正式源码运行 | 工作区 `data/` |
-| Electron 模拟 | `REDLINE_SIMULATION_DATA` 指定目录，或 Electron userData 下 `simulation/`；控制数据在其 `data/` 子目录 |
-| 便携正式版 | Electron `app.getPath('userData')/data/`，具体以运行时解析结果为准 |
+| 桌面模拟 | `REDLINE_SIMULATION_DATA` 指定目录，或 `%APPDATA%\Redline Monitor\simulation\`；控制数据在其 `data/` 子目录 |
+| 正式版 | `%APPDATA%\Redline Monitor\data\`（与 0.5.1 相同） |
 
 关键文件：`settings.json`（场景、自动化、应用设置、统计等）、`picture-history.json`（快照与历史）、`appearance.json`（桌面外观，位于 userData 根）、`actions.jsonl`（操作日志）。恢复日志包括 `mode-recovery.json`、`hdr-recovery.json`、`profile-recovery.json`、`game-recovery.json`、`picture-recovery.json`。不要跨真实/模拟目录复制这些文件，不要为清除报错直接删除它们。
 
@@ -163,13 +150,11 @@ src/server.mjs → src/controller.mjs
 
 ## 7. API 定位与前端注意点
 
-常用只读入口：`GET /api/state`、`GET /api/events`（SSE）、`GET /api/profile/export`、`GET /api/export`。POST 使用 `Content-Type: application/json` 和当前状态中的 `X-Redline-Token`，并遵守来源校验。
-
-主要写入口：`/api/control`、`/api/picture/{save,preview,restore,delete}`、`/api/profile/{save,apply,preview,import,rename,delete}`、`/api/controls/apply`、`/api/select`、`/api/mode`、`/api/orientation`、`/api/mode/{confirm,revert}`、`/api/game-binding`、`/api/app-setting`。完整请求字段以 `src/server.mjs` 和现有测试为准。
+所有操作都在 `src/api.mjs` 的路由表里，桌面版走 WebView 消息，浏览器预览走 `/api/<路由>`。请求字段以该文件和测试为准。界面状态是精简过的，完整诊断通过 `diagnostics` 单独获取。
 
 快照 API 必须提供与当前选择一致的 `monitor`。接口目录中的旧方法名不等于任意调用权限，不能通过 `/api/invoke` 或 `/api/service` 放开未经实现的厂商操作。
 
-主窗口和快控是两个 Electron 页面。快控失焦自动隐藏；自动化只切换调试 tab 不一定让原生窗口可见。遇到按钮稳定性/截图超时时先检查窗口是否隐藏或最小化，使用现有受限窗口动作恢复。不要反复强制点击隐藏页面。UI 更新应保留滑块焦点、输入中的文本和未提交的颜色，旧响应不能覆盖新操作。
+主窗口和快捷面板是两个 WebView2 页面，隐藏后会被释放，状态必须来自核心，不能只留在页面里。UI 更新应保留滑块焦点、输入中的文本和未提交的颜色，旧响应不能覆盖新操作。
 
 ## 8. 测试、构建与既有证据
 
@@ -177,16 +162,16 @@ src/server.mjs → src/controller.mjs
 
 ```powershell
 $env:REDLINE_NO_HARDWARE = '1'
-npm test                 # Node 测试；runner 再次强制硬件禁用
-npm run test:desktop     # Playwright Electron；隔离模拟数据
-npm run build            # prebuild 编译自有桥，然后生成便携 EXE；不运行桥
-npm run verify:package   # 校验 asar 源码一致、排除原厂组件，生成启动器和哈希
-npm run release:package  # 生成 Windows x64 ZIP 与 SHA-256
+npm run deps             # 下载并校验 src/host/packages.json 中固定的 NuGet 包
+npm test                 # Node 测试
+npm run test:host        # 同一套核心测试在 Jint 中运行，另测子进程管道
+npm run build            # 生成 dist/ 单文件 EXE，不运行
+npm run test:desktop     # 启动两个独立的模拟实例，通过 CDP 操作真实窗口
+npm run verify:package   # 内嵌文件与源码逐一比对，生成启动器和哈希
+npm run release:package  # 生成 ZIP 与 SHA-256
 ```
 
-Windows 原生编译依赖 `%WINDIR%/Microsoft.NET/Framework64/v4.0.30319/csc.exe` 和系统 `System.Web.Extensions.dll`。原生协议测试选择独立测试 Main，只验证编解码，不进入桥程序的硬件入口。
-
-桌面测试位于 `scripts/ui-v05-desktop.mjs`，目前通过 `@playwright/cli` 的依赖获得 `playwright`。它创建 `output/desktop-ui-v05-*`，可用 `REDLINE_TEST_EXECUTABLE` 指定打包后的 Electron 可执行文件；不要把 NSIS 便携启动壳随意当作 Electron 测试可执行文件。
+调试端口 `REDLINE_TEST_PORT` 只在 `--simulate` 时生效。原生协议测试只验证编解码；管道测试使用回显，不含硬件代码。截图保存在 `output/desktop-ui/`。
 
 测试重点：参数能力与枚举空洞、支持位、错误回读、模拟隔离、HDR 联动与失败恢复、跨设备保护、场景全量回退、游戏进入/离开恢复、快照/撤销、队列合并与取消、退出等待、HTTP 陈旧设备拒绝，以及托盘生命周期。
 

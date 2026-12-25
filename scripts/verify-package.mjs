@@ -1,100 +1,71 @@
+// Checks the built file without running it: the embedded files must equal the
+// current sources, and nothing unexpected may be inside.
 import fs from "node:fs";
+import path from "node:path";
 import crypto from "node:crypto";
-import asar from "@electron/asar";
-const archive = "dist/win-unpacked/resources/app.asar";
-const entries = asar.listPackage(archive).map((p) => p.replaceAll("\\", "/"));
-const vendor = entries.filter(
-  (p) =>
-    p.endsWith("/src/gmenu.mjs") ||
-    p.endsWith("/src/native/MonitorBridge.exe") ||
-    p.endsWith("/src/native/MonitorBridge.cs") ||
-    p.includes("DDCHelperLib") ||
-    p.includes("Zeasn."),
+import { execFileSync } from "node:child_process";
+import { libraries, loader, root } from "./build-lib.mjs";
+const { version } = JSON.parse(
+    fs.readFileSync(path.join(root, "package.json"), "utf8"),
+  ),
+  filename = `Redline-Monitor-${version}.exe`,
+  file = path.join(root, "dist", filename),
+  size = fs.statSync(file).size;
+const script = `
+$assembly=[Reflection.Assembly]::ReflectionOnlyLoadFrom($env:REDLINE_FILE)
+$sha=[Security.Cryptography.SHA256]::Create()
+$out=foreach($name in $assembly.GetManifestResourceNames()){
+  $s=New-Object IO.Compression.DeflateStream($assembly.GetManifestResourceStream($name),[IO.Compression.CompressionMode]::Decompress)
+  [pscustomobject]@{name=$name;hash=[BitConverter]::ToString($sha.ComputeHash($s)).Replace('-','').ToLower()}
+}
+[pscustomobject]@{version=$assembly.GetName().Version.ToString();files=@($out)}|ConvertTo-Json -Depth 4 -Compress`;
+const built = JSON.parse(
+  execFileSync("powershell", ["-NoProfile", "-Command", script], {
+    encoding: "utf8",
+    windowsHide: true,
+    env: { ...process.env, REDLINE_FILE: file },
+  }),
 );
-if (vendor.length)
-  throw Error("Unexpected vendor content: " + vendor.join(", "));
-const pkg = JSON.parse(asar.extractFile(archive, "package.json"));
-const source = JSON.parse(fs.readFileSync("package.json"));
-if (pkg.version !== source.version || pkg.dependencies?.["@microsoft/signalr"])
-  throw Error("Unexpected package version or service dependency");
-const required = [
+const hash = (f) =>
+  crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+const source = (name) =>
+  name.startsWith("lib/")
+    ? libraries.find((f) => path.basename(f) === name.slice(4))
+    : name === "native/WebView2Loader.dll"
+      ? loader
+      : path.join(root, name);
+if (built.version !== `${version}.0`)
+  throw Error("Version differs: " + built.version);
+for (const { name, hash: actual } of built.files) {
+  const from = source(name);
+  if (!from || !fs.existsSync(from)) throw Error("Unexpected file: " + name);
+  if (/gmenu|DDCHelper|Zeasn|server\.mjs/i.test(name))
+    throw Error("Must not be shipped: " + name);
+  if (hash(from) !== actual) throw Error("Differs from source: " + name);
+}
+for (const name of [
+  "src/host/main.mjs",
   "src/controller.mjs",
-  "src/desktop.cjs",
-  "src/server.mjs",
   "src/simulated.mjs",
-  "src/profiles.mjs",
-  "src/game.mjs",
-  "public/panels.js",
-  "public/motion.css",
-  "public/workspace.js",
-  "public/styles.css",
-  "public/app.js",
   "public/index.html",
-  "src/preload.cjs",
-  "src/picture-history.mjs",
-  "src/control-queue.mjs",
-  "public/picture-history.js",
-  "public/control-edits.js",
   "public/quick.html",
-  "public/quick.js",
-  "public/quick.css",
-];
-for (const file of required) {
-  if (!entries.includes("/" + file))
-    throw Error("Missing packaged file: " + file);
-  if (!asar.extractFile(archive, file).equals(fs.readFileSync(file)))
-    throw Error("Packaged source differs from current source: " + file);
-}
-const helpers = fs.readdirSync(
-  "dist/win-unpacked/resources/app.asar.unpacked/src/native",
-);
-if (helpers.length !== 1 || helpers[0] !== "DirectMonitorBridge.exe")
-  throw Error("Unexpected native helpers");
-const filename = `Redline-Monitor-${pkg.version}.exe`;
+  "research/api-catalog.json",
+])
+  if (!built.files.some((f) => f.name === name))
+    throw Error("Missing: " + name);
+if (
+  !fs
+    .readFileSync(path.join(root, "public/pages.js"), "utf8")
+    .includes(`>${version}<`)
+)
+  throw Error("The version shown in settings is out of date");
+if (size > 4 * 1048576) throw Error("Larger than 4 MB: " + size);
 fs.writeFileSync(
-  `dist/Redline-Monitor-${pkg.version}-Simulation.cmd`,
-  `@echo off\r\nsetlocal\r\nset "REDLINE_NO_HARDWARE=1"\r\nstart "" "%~dp0${filename}" --simulate\r\nendlocal\r\n`,
+  path.join(root, `dist/Redline-Monitor-${version}-Simulation.cmd`),
+  `@echo off\r\nset "REDLINE_NO_HARDWARE=1"\r\nstart "" "%~dp0${filename}" --simulate\r\n`,
 );
-const hash = crypto
-  .createHash("sha256")
-  .update(fs.readFileSync("dist/" + filename))
-  .digest("hex");
 fs.writeFileSync(
-  `dist/Redline-Monitor-${pkg.version}.sha256`,
-  hash + "  " + filename + "\n",
+  path.join(root, `dist/Redline-Monitor-${version}.sha256`),
+  `${hash(file)}  ${filename}\n`,
 );
-const report = {
-  date: new Date().toISOString(),
-  version: pkg.version,
-  vendorContent: vendor,
-  nativeHelpers: helpers,
-  requiredFiles: required,
-  files: entries.length,
-  sha256: hash,
-  size: fs.statSync("dist/" + filename).size,
-};
-if (fs.existsSync("research/package-verification.json")) {
-  const previous = JSON.parse(
-    fs.readFileSync("research/package-verification.json"),
-  );
-  const previousFile = `research/package-verification-v${previous.version}.json`;
-  if (previous.version !== pkg.version && !fs.existsSync(previousFile))
-    fs.copyFileSync("research/package-verification.json", previousFile);
-}
-fs.writeFileSync(
-  "research/package-verification.json",
-  JSON.stringify(report, null, 2) + "\n",
-);
-if (fs.existsSync("research/provenance.json")) {
-  const provenance = JSON.parse(fs.readFileSync("research/provenance.json"));
-  provenance.independentBackend.helperSha256 = crypto
-    .createHash("sha256")
-    .update(fs.readFileSync("src/native/DirectMonitorBridge.exe"))
-    .digest("hex");
-  provenance.independentBackend.portableSha256 = hash;
-  fs.writeFileSync(
-    "research/provenance.json",
-    JSON.stringify(provenance, null, 2) + "\n",
-  );
-}
-console.log(report);
+console.log({ version, files: built.files.length, size, sha256: hash(file) });

@@ -1,15 +1,20 @@
 # 架构与兼容范围
 
 ```text
-Electron 主窗口 / 托盘快捷面板
-  → 127.0.0.1 HTTP API（随机请求令牌、来源校验）
-  → Controller（参数校验、请求合并、回读、事务恢复）
-      ├ SimulatedBridge：两台虚拟设备，禁止启动硬件桥
-      └ DirectBackend → 自有 DirectMonitorBridge.exe
-          ├ Windows DDC/CI：标准 VCP
-          ├ NVIDIA NVAPI I²C：标准回退及已确认的 AOC 扩展
-          └ Windows API：显示模式、HDR、窗口、空闲状态
+Redline-Monitor.exe（C#，.NET Framework 4.8，src/host）
+  ├ Shell / WebWindow：托盘、热键、单实例、两个 WebView2 窗口（用时创建，隐藏 30 秒后释放）
+  │     ↕ WebView 消息（无网络端口）
+  ├ ScriptHost：Jint 引擎，独立线程
+  │     main.mjs → api.mjs → Controller（参数校验、请求合并、回读、事务恢复）
+  │       ├ SimulatedBridge：两台虚拟设备，禁止启动硬件桥
+  │       └ DirectBackend → NativeBridge
+  └ 同一个 EXE 以 --bridge 启动的子进程（DirectMonitorBridge）
+        ├ Windows DDC/CI：标准 VCP
+        ├ NVIDIA NVAPI I²C：标准回退及已确认的 AOC 扩展
+        └ Windows API：显示模式、HDR、窗口、空闲状态
 ```
+
+`src/*.mjs` 的控制核心只有一份：开发和测试时由 Node.js 运行，发行版里由 Jint 运行，`src/host/runtime.mjs` 提供所需的少量 Node 接口。硬件桥放在子进程里，驱动调用卡死时可以单独结束。浏览器预览（`npm run simulate`）通过 `src/server.mjs` 提供同样的接口，只允许模拟，不进入发行包。
 
 `src/control-queue.mjs` 合并同一设备同一参数的待发送请求，串行执行；`src/picture-history.mjs` 保存快照与历史。显示模式和方向采用确认倒计时，超时回退；批量参数在操作前保存恢复文件。
 
